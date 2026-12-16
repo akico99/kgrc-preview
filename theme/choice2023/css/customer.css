@@ -1,0 +1,277 @@
+@charset "utf-8";
+
+/* SMS QUICK */
+#quick_sms { position:absolute; top:0; right:0; width:280px; z-index:99; }
+#quick_sms .sms_wrap { height:370px; background:#091636;  overflow:hidden; }
+
+#quick_sms .tbl_wrap table {border-spacing: 0;border:0;} 
+#quick_sms .frm_input {height:30px;}
+#quick_sms  .tbl_frm01 textarea {width:100%;height:50px}
+
+#quick_sms .tbl_frm01 { padding:10px 20px; width:100%; height:255px;  margin:0 auto;overflow:hidden;  }
+#quick_sms .tbl_frm01 th { padding:3px 0; background:transparent; border:0; color:#fff; }
+#quick_sms .tbl_frm01 td { padding:3px 0; border:0;  }
+
+#quick_sms .half_input { width:48%; }
+
+/* 메인 */
+#section01 { position:relative; width:100%; height:970px; }
+#section01 li { height:970px; }
+#section01 .container {
+	position:absolute;
+	top:300px;
+	left:50%;
+	margin-left:-550px;
+	width:1100px;
+	color:#fff;
+	text-align:center;
+	z-index:9;
+}
+
+#section01 .txt-box p { margin-bottom:100px; font-size:60px; }
+#section01 .txt-box .main-copy {	font-size:60px; font-weight: normal; }
+#section01 .main-copy #typing {
+	position: relative;
+}
+
+
+#section02 { position:relative; padding:280px 0 100px; background:#fff; }
+#section02 h2 { text-align:center;  }
+#section02 p { text-align:center; margin-bottom:70px; }
+#section02 .inner { width:1200px; margin:0 auto; }
+#section02 .inner:after {display:block; content:''; clear:both;}
+#section02 .bannerL { float:left; width:590px; }
+#section02 .bannerR { float:right; width:590px; }
+
+#section02 .mbanner1 { width:590px; height:580px; background:url('../img/main/1_img1.jpg') top center no-repeat; }
+#section02 .mbanner2 { width:590px; height:280px; background:url('../img/main/1_img2.jpg') top center no-repeat; }
+#section02 .mbanner3 { margin-top:20px; width:590px; height:280px; background:url('../img/main/1_img3.jpg') top center no-repeat; }
+
+#section02 .mbanner { position:relative; }
+#section02 .mbanner .info { position:absolute; bottom:50px; left:40px; color:#fff; }
+#section02 .mbanner .htag { font-size:35px; line-height:35px; margin-bottom:10px; }
+#section02 .mbanner .subject { font-size:45px;  line-height:45px;  font-weight:700;  }
+/*
+#section03 { position:relative; padding:150px 0 100px; background:#e7f3f6; }
+#section03:after {display:block; content:''; clear:both;}
+
+#section03 h2 { text-align:center; margin-bottom:30px; }
+#section03 p { text-align:center; margin-bottom:100px; }
+#section03 .ep_thumb { width:800px; margin:0 auto 80px; }
+#section03 .main_btn { width:800px; margin:0 auto; }
+
+#section04 { position:relative; padding:150px 0 100px; background:#fff; }
+#section04:after {display:block; content:''; clear:both;}
+#section04 h2 { text-align:center; margin-bottom:30px; }
+#section04 p { text-align:center; margin-bottom:100px; }
+#section04 .ep_thumb { width:800px; margin:0 auto 80px; }
+#section04 .main_btn { width:800px; margin:0 auto; }
+*/
+
+.sec_info { display:flex; 100%;  padding:0; overflow:hidden; }
+.sec_info .bg { width:50%; vertical-align:top;  padding:100px 0 0 0; background-size:cover; background-position:top center; background-repeat:no-repeat; text-align:center; }
+.sec_info .bg h2 { margin-bottom:40px; }
+.sec_info .bg .price { margin-bottom:40px; }
+.sec_info .bg .desc { margin-bottom:40px; }
+.sec_info .mainEqSlider { width:50%; position:relative; }
+.sec_info .mainEqSlider li { background-size:cover; background-repeat:no-repeat; background-position:center center; height:800px;  }
+
+#section03 .bg { background-color:#0c1a25; }
+#section04 .bg { background-color:#fff; }
+#section10 .bg { background-color:#0c1a25; }
+
+
+
+#section05 { position:relative; padding:150px 0 100px; background:#e7f3f6; }
+#section05:after {display:block; content:''; clear:both;}
+#section05 h2 { text-align:center; margin-bottom:150px; }
+#section05 p.desc1 { text-align:center; margin-bottom:90px; }
+#section05 p.desc2 { text-align:center; margin-bottom:100px; }
+#section05 .main_btn { width:800px; margin:0 auto; }
+
+#section05 .mobile_slide_wrap { position:relative; width:600px; margin:0 auto; }
+#section05 .mobile_msg { position:absolute; left:50%; z-index:5; }
+#section05 .mobile_msg1 { top:85px; margin-left:-500px; }
+#section05 .mobile_msg2 { top:145px; margin-left:150px; }
+#section05 .mobile_msg3 { top:375px; margin-left:-390px; }
+
+
+#section06 { position:relative; padding:150px 0 100px; background:#fff; text-align:center; }
+#section06:after {display:block; content:''; clear:both;}
+#section06 .container { width:1200px; margin:0 auto; }
+#section06 h2 { text-align:center; margin-bottom:150px; }
+#section06 p.desc1 { text-align:center; margin-bottom:90px; }
+#section06 p.desc2 { text-align:center; margin-bottom:100px; }
+
+
+/* ✅ ul을 그리드 컨테이너로 */
+#section06 ul {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 기본 3열 */
+  gap:30px;             /* 아이템 간 간격 */
+  justify-content:center;
+  padding:0;
+  margin:0 auto;
+  list-style:none;
+}
+
+/* 기본 li 스타일 */
+#section06 ul li {
+  /* float, margin-left 필요 없음 */
+}
+
+/* ✅ full 클래스가 붙으면 한 줄 꽉 차게 */
+#section06 ul li.full {
+  grid-column: 1 / -1;  /* 양쪽 전체 컬럼 span */
+}
+
+/* 이미지 정렬 */
+#section06 ul li img {
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+
+#section07 { position:relative; padding:150px 0 100px; background:#fff; background:#e7f3f6; }
+#section07:after {display:block; content:''; clear:both;}
+#section07 h2 { text-align:center; margin-bottom:150px; }
+#section07 .desc1 { text-align:center; margin-bottom:60px; }
+#section07 .desc2 { text-align:center; margin-bottom:100px; }
+#section07 .desc3 { text-align:center; margin-bottom:30px; }
+#section07 .desc4 { text-align:center; }
+
+#section08 { padding:200px 0 100px; background:#fff; text-align:center; }
+#section08 h2 { margin-bottom:120px; }
+
+#section08 ul { display:inline-block; border:1px solid #dcdcdc; }
+#section08 ul:after {display:block; content:''; clear:both;}
+#section08 li { float:left; position:relative; width:399px; height:660px; padding:80px 35px 0; text-align:left; }
+#section08 li + li {  border-left:1px solid #dcdcdc; }
+#section08 li.item1 { background:url('../img/main/7_img1.jpg') bottom right no-repeat; }
+#section08 li.item2 { background:url('../img/main/7_img2.jpg') bottom right no-repeat; }
+#section08 li.item3 { background:url('../img/main/7_img3.jpg') bottom right no-repeat; }
+
+#section08 li h3 { font-size:25px; margin-bottom:10px; }
+#section08 li .desc { font-size:16px; }
+#section08 li .desc span.c01 { color:#0574ab; }
+#section08 li .desc span.bold { font-weight:bold; }
+#section08 li .desc strong { color:#182350; font-size:14px; }
+
+#section08 li .btn_confirm { position:absolute; left:50%; margin-left:-160px; width:320px; bottom:350px; text-align:center; }
+#section08 li .btn_confirm:after {display:block; content:''; clear:both;}
+#section08 li .btn_confirm > div { float:left; }
+#section08 li .btn_confirm > div + div { margin-left:10px; }
+
+#section09 { padding:0 0 100px 0; }
+#section09 .container { width:1200px; margin:0 auto; }
+
+/* 박스 효과 */
+.box {
+	color: rgb(48, 48, 48);
+	overflow: hidden;
+	display: block;
+	-webkit-backface-visibility: hidden;
+	position:relative;
+}
+.box:hover {
+	box-shadow: 0px 8px 15px rgba(0,0,0,0.15), 0px 0px 14px rgba(0,0,0,0.02), 0px 0px 1px rgba(0,0,0,0.1);
+}
+.box .box-hover{
+	/*opacity: 0;*/
+	background:rgba(0,0,0,0.0);
+	position:absolute;
+	left:0;
+	top:0;
+	width:100%;
+	height:100%;
+	color:#fff;
+	z-index:999;
+}
+.box .box-hover a{width:100%; height:100%;display:block; cursor:pointer; color:#fff; }
+.box-hover .info{position:absolute; left:25px; top:85%;}
+.box-hover .part{font-size:25px; margin-bottom:10px; }
+.box-hover .part span{display:marker; padding-top:5px; border-top:1px solid #fff;}
+.box-hover .title{ display:block; font-size:30px; font-weight:800; padding-top:6px;  margin-bottom:10px; }
+.box-hover .name{font-size:16px;}
+
+.box-hover:hover{
+	/*opacity: 1;*/
+	background:rgba(0,0,0,0.6);
+	transition: 0.5s;
+	-webkit-transition: 0.5s;
+}
+.box-hover .title, .box-hover .name{
+	display:none;
+}
+
+.box-hover:hover .title, .box-hover:hover .name{
+	display:block;
+}
+.box-hover:hover .info{top:50%; transition: 0.5s;}
+.box-hover:hover .part span{display:marker; padding-bottom:6px; border-top:none; border-bottom:1px solid #fff;}
+.box .thumbnail {
+	overflow: hidden;
+	font-size: 0px;
+}
+.box .thumbnail img {
+	transition: 0.5s;
+	-webkit-backface-visibility: hidden;
+	-webkit-transition: 0.5s;
+}
+
+
+.box:hover .thumbnail img {
+	transform: scale(1.1);
+	-webkit-transform: scale(1.1);
+}
+
+
+.box .thumbnail1 {
+	 width:290px;
+	 height:305px;
+}
+.box .thumbnail1 img {
+	 width:290px;
+	 height:305px;
+}
+
+
+.box .thumbnail2 {
+	 width:570px;
+	 height:305px;
+}
+.box .thumbnail2 img {
+	 width:570px;
+	 height:305px;
+}
+
+.box .thumbnail3 {
+	 width:350px;
+	 height:620px;
+}
+.box .thumbnail3 img {
+	 width:350px;
+	 height:620px;
+}
+
+.box .thumbnail4 {
+	 width:710px;
+	 height:305px;
+}
+.box .thumbnail4 img {
+	 width:710px;
+	 height:305px;
+}
+
+.box .thumbnail5 {
+	 width:350px;
+	 height:305px;
+}
+.box .thumbnail5 img {
+	 width:350px;
+	 height:305px;
+}
+
+/* 지도 */
+#naverMap { width:100%; height:500px; }
