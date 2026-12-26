@@ -1,7 +1,7 @@
-/* 초이스스키샵 개선판 — 품목별 요금 계산(1인당 가격 × 인원)과 예약 신청
- * 렌탈 단가와 정가는 실제 셀프견적 계산기(kgrc.co.kr/selfcalc)와 같다(2026-12-17 재확인).
- * 리프트권 판매가는 셀프견적, 정가는 매장 PC 메인의 리프트 요금표 이미지 기준.
- * 미리보기라 예약 신청 내용은 어디에도 보내지 않고 완료 화면만 보여 준다.
+/* 초이스스키샵 개선판 — 품목별 요금 계산과 예약 신청(스카이 개선판 quote.js를 옮겨 씀)
+ * 단가는 실제 셀프견적 계산기(kgrc.co.kr/selfcalc)와 같다(2026-12-26 확인). 장비·의류·안전장비·리프트권은 1인당, 강습은 강사 1명당.
+ * 렌탈은 주중·주말 가격이 같고 리프트권만 달라진다. 리프트 정가는 매장 리프트 가격표 기준.
+ * 미리보기라 예약 신청 내용은 어디에도 보내지 않는다.
  */
 (function () {
     // 리프트권 1인 요금 [주중, 주말]
@@ -11,6 +11,7 @@
         6: { adult: [61000, 71000], child: [48000, 56000], adultList: [83000, 97000], childList: [66000, 77000] }
     };
     var WEEKDAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+    var EMPTY_TEXT = '품목을 고르면 여기에 더해집니다.';
     var state = { day: 0, hours: 6, total: 0, lines: [] };
 
     var quoteForm = document.getElementById('quote-form');
@@ -21,11 +22,8 @@
     var dayHint = document.getElementById('day-hint');
     var summaryMeta = document.getElementById('summary-meta');
     var summaryLines = document.getElementById('summary-lines');
-    var summaryListRow = document.getElementById('summary-list-row');
-    var summaryList = document.getElementById('summary-list');
-    var summarySaveRow = document.getElementById('summary-save-row');
-    var summarySave = document.getElementById('summary-save');
     var summaryTotal = document.getElementById('summary-total');
+    var summarySave = document.getElementById('summary-save');
     var openBooking = document.getElementById('open-booking');
     var bottomMain = document.getElementById('bottom-main');
     var booking = document.getElementById('booking');
@@ -39,14 +37,13 @@
     function unitPrice(row) {
         var lift = row.getAttribute('data-lift');
         if (lift) return LIFT[state.hours][lift][state.day];
-        return Number(row.getAttribute('data-price'));
+        return Number(row.getAttribute(state.day ? 'data-weekend' : 'data-weekday'));
     }
 
-    // 정가가 없는 품목(고글만, 보호대)은 판매가와 같게 본다.
     function listPrice(row) {
         var lift = row.getAttribute('data-lift');
         if (lift) return LIFT[state.hours][lift + 'List'][state.day];
-        return Number(row.getAttribute('data-list') || row.getAttribute('data-price'));
+        return unitPrice(row);
     }
 
     function countOf(row) {
@@ -68,16 +65,16 @@
         rows.forEach(function (row) {
             var count = countOf(row);
             var price = unitPrice(row);
-            var list = listPrice(row);
-            row.querySelector('[data-price-label]').textContent = '1인당 ' + won(price);
-            row.querySelector('[data-list-label]').textContent = list > price ? won(list) : '';
+            row.querySelector('[data-price-label]').textContent = (row.getAttribute('data-unit') || '1인당') + ' ' + won(price);
+            var listLabel = row.querySelector('[data-list-label]');
+            if (listLabel) listLabel.textContent = won(listPrice(row));
             row.classList.toggle('is-active', count > 0);
             if (count === 0) return;
             var name = row.getAttribute('data-name');
             if (row.getAttribute('data-lift')) name += ' ' + state.hours + '시간';
             lines.push({ name: name, count: count, amount: count * price });
             total += count * price;
-            listTotal += count * list;
+            listTotal += count * listPrice(row);
         });
         state.total = total;
         state.lines = lines;
@@ -85,23 +82,24 @@
         summaryMeta.textContent = (state.day ? '주말' : '주중') + ' 요금' + (dateInput.value ? ' · ' + formatDate(dateInput.value) : '');
         summaryLines.innerHTML = '';
         if (lines.length === 0) {
-            summaryLines.innerHTML = '<li class="summary-empty">품목을 고르면 여기에 더해집니다.</li>';
+            var empty = document.createElement('li');
+            empty.className = 'summary-empty';
+            empty.textContent = EMPTY_TEXT;
+            summaryLines.appendChild(empty);
         }
         lines.forEach(function (line) {
             var item = document.createElement('li');
             var name = document.createElement('span');
-            var amount = document.createElement('b');
+            var amount = document.createElement('span');
             name.textContent = line.name + ' × ' + line.count;
-            amount.textContent = line.amount.toLocaleString('ko-KR');
+            amount.textContent = won(line.amount);
             item.appendChild(name);
             item.appendChild(amount);
             summaryLines.appendChild(item);
         });
-        summaryListRow.hidden = listTotal <= total;
-        summarySaveRow.hidden = listTotal <= total;
-        summaryList.textContent = won(listTotal);
-        summarySave.textContent = won(listTotal - total);
         summaryTotal.textContent = won(total);
+        summarySave.hidden = listTotal <= total;
+        summarySave.textContent = '리프트권 정가보다 ' + won(listTotal - total) + ' 저렴합니다';
         openBooking.disabled = total === 0;
         bottomMain.textContent = total > 0 ? won(total) + ' · 예약 신청' : '요금 계산·예약';
     }
@@ -120,9 +118,7 @@
 
     function localToday() {
         var now = new Date();
-        var month = String(now.getMonth() + 1).padStart(2, '0');
-        var date = String(now.getDate()).padStart(2, '0');
-        return now.getFullYear() + '-' + month + '-' + date;
+        return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
     }
 
     dateInput.min = localToday();
@@ -154,21 +150,20 @@
     quoteForm.addEventListener('input', render);
     quoteForm.addEventListener('submit', function (event) { event.preventDefault(); });
 
-    // "풀세트로 계산하기" 버튼은 풀세트 1명을 담은 채로 계산기로 보낸다. 이미 담았으면 그대로 둔다.
-    document.querySelectorAll('[data-preset]').forEach(function (link) {
-        link.addEventListener('click', function () {
-            var input = quoteForm.querySelector('[data-row][data-name="' + link.getAttribute('data-preset') + '"] input');
-            if (countOf(input.closest('[data-row]')) === 0) input.value = 1;
-            render();
-        });
-    });
+    render();
 
     // 예약 신청
+    var nameInput = document.getElementById('booking-name');
+    var phoneInput = document.getElementById('booking-phone');
+    var timeSelect = document.getElementById('booking-time');
+    var account = document.getElementById('account');
+    var naverPay = document.getElementById('naver-pay');
+
     function showBooking() {
         booking.hidden = false;
         bookingDone.hidden = true;
         booking.scrollIntoView({ block: 'start' });
-        document.getElementById('booking-name').focus({ preventScroll: true });
+        nameInput.focus({ preventScroll: true });
     }
     openBooking.addEventListener('click', showBooking);
     bottomMain.addEventListener('click', function (event) {
@@ -176,16 +171,13 @@
         event.preventDefault();
         showBooking();
     });
-    document.getElementById('booking-edit').addEventListener('click', showBooking);
 
-    var timeSelect = document.getElementById('booking-time');
-    for (var hour = 7; hour <= 21; hour++) {
+    for (var hour = 8; hour <= 22; hour++) {
         var option = document.createElement('option');
         option.value = option.textContent = String(hour).padStart(2, '0') + ':00';
         timeSelect.appendChild(option);
     }
 
-    var phoneInput = document.getElementById('booking-phone');
     phoneInput.addEventListener('input', function () {
         var digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
         var middleLength = digits.length === 10 ? 3 : 4;
@@ -193,28 +185,23 @@
         phoneInput.value = parts.filter(Boolean).join('-');
     });
 
-    var account = document.getElementById('account');
-    var naverPay = document.getElementById('naver-pay');
     booking.addEventListener('change', function (event) {
         if (event.target.name !== 'pay') return;
-        account.hidden = event.target.value !== '계좌 예약';
-        naverPay.hidden = event.target.value !== 'N페이 예약';
+        account.hidden = event.target.value !== '계좌이체';
+        naverPay.hidden = event.target.value !== '네이버페이';
     });
-    // 빈 칸 안내는 다시 입력을 시작하면 지운다.
-    booking.addEventListener('input', function () { bookingError.textContent = ''; });
 
     booking.addEventListener('submit', function (event) {
         event.preventDefault();
         var data = new FormData(booking);
         var name = String(data.get('name') || '').trim();
         var phoneDigits = String(data.get('phone') || '').replace(/\D/g, '');
-        var memo = String(data.get('memo') || '').trim();
         var problems = [
             [!dateInput.value, '이용 날짜를 골라 주세요.', dateInput],
-            [state.total === 0, '견적에서 품목을 하나 이상 골라 주세요.', quoteForm.querySelector('.stepper button')],
-            [!name, '예약자 이름을 적어 주세요.', document.getElementById('booking-name')],
+            [state.total === 0, '품목을 하나 이상 골라 주세요.', quoteForm.querySelector('.stepper button')],
+            [!name, '예약자 이름을 적어 주세요.', nameInput],
             [!/^01\d{8,9}$/.test(phoneDigits), '연락처를 010-0000-0000 형식으로 적어 주세요.', phoneInput],
-            [!data.get('time'), '방문 예정 시간을 골라 주세요.', timeSelect],
+            [!data.get('time'), '매장 방문 시간을 골라 주세요.', timeSelect],
             [!data.get('pay'), '결제 방법을 골라 주세요.', booking.querySelector('input[name="pay"]')]
         ].filter(function (problem) { return problem[0]; });
         if (problems.length > 0) {
@@ -233,7 +220,6 @@
             ['방문 시간', data.get('time')],
             ['결제', data.get('pay')]
         ];
-        if (memo) result.push(['요청 사항', memo]);
         var list = document.getElementById('booking-result');
         list.innerHTML = '';
         result.forEach(function (pair) {
@@ -244,13 +230,8 @@
             list.appendChild(term);
             list.appendChild(detail);
         });
-        document.getElementById('done-account').hidden = data.get('pay') !== '계좌 예약';
-        document.getElementById('done-naver').hidden = data.get('pay') !== 'N페이 예약';
         booking.hidden = true;
         bookingDone.hidden = false;
-        bookingDone.scrollIntoView({ block: 'start' });
-        bookingDone.focus({ preventScroll: true });
+        bookingDone.focus();
     });
-
-    render();
 })();
