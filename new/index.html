@@ -129,24 +129,43 @@ $(function() {
     <div class="swiper hero-swiper" role="region" aria-label="메인 배너">
         <ul class="swiper-wrapper">
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/p/1.jpg" width="1920" height="900" alt="">
+                    <img src="theme/choice/img/main/2026/p/1.jpg" fetchpriority="high" width="1920" height="900" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/p/2.jpg" width="1920" height="900" alt="">
+                    <img data-src="theme/choice/img/main/2026/p/2.jpg" width="1920" height="900" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/p/3.jpg" width="1920" height="900" alt="">
+                    <img data-src="theme/choice/img/main/2026/p/3.jpg" width="1920" height="900" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/p/4.jpg" width="1920" height="900" alt="">
+                    <img data-src="theme/choice/img/main/2026/p/4.jpg" width="1920" height="900" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/p/5.jpg" width="1920" height="900" alt="">
+                    <img data-src="theme/choice/img/main/2026/p/5.jpg" width="1920" height="900" alt="">
                 </li>
                     </ul>
         <div class="swiper-pagination"></div>
     </div>
 </div>
+<script>
+// 느린 휴대폰 망에서 첫 화면이 늦게 뜨지 않도록 첫 배너 사진을 먼저 받고, 나머지 배너 사진은 그다음에 받는다.
+// 아래쪽 사진 슬라이드(loading="lazy")는 페이지를 다 받은 뒤 이어서 받아, 넘길 때 빈칸이 보이지 않게 한다.
+(function () {
+    var first = document.querySelector('#section01 .swiper-slide img');
+    function loadRestOfBanner() {
+        document.querySelectorAll('#section01 img[data-src]').forEach(function (img) { img.src = img.getAttribute('data-src'); });
+    }
+    if (first.complete) {
+        loadRestOfBanner();
+    } else {
+        first.addEventListener('load', loadRestOfBanner);
+        first.addEventListener('error', loadRestOfBanner);
+    }
+    window.addEventListener('load', function () {
+        document.querySelectorAll('.myEquipSwiper img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    });
+})();
+</script>
 
 <section id="sky_stats" class="sky-home-panel" aria-label="네이버 리뷰">
     <ul class="ss_list">
@@ -228,10 +247,10 @@ $(function() {
 				</div>
 				<div class="ep_thumb swiper myEquipSwiper">
 				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img src="theme/choice/img/main/ski/1.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/ski/2.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/ski/3.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/ski/4.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/1.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/2.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/3.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/4.jpg"></li>
 				  </ul>
 				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
 					<i class="xi-angle-left" aria-hidden="true"></i>
@@ -257,10 +276,10 @@ $(function() {
 				
 				<div class="ep_thumb swiper myEquipSwiper">
 				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img src="theme/choice/img/main/wear/1.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/wear/2.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/wear/3.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/wear/4.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/1.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/2.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/3.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/4.jpg"></li>
 				  </ul>
 				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
 					<i class="xi-angle-left" aria-hidden="true"></i>
@@ -285,11 +304,11 @@ $(function() {
 			
 			<div class="ep_thumb swiper myEquipSwiper">
 			  <ul class="swiper-wrapper">
-				<li class="swiper-slide"><img src="theme/choice/img/main/safe/1.jpg"></li>
-				<li class="swiper-slide"><img src="theme/choice/img/main/safe/2.jpg"></li>
-				<li class="swiper-slide"><img src="theme/choice/img/main/safe/3.jpg"></li>
-				<li class="swiper-slide"><img src="theme/choice/img/main/safe/4.jpg"></li>
-				<li class="swiper-slide"><img src="theme/choice/img/main/safe/5.jpg"></li>
+				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/1.jpg"></li>
+				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/2.jpg"></li>
+				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/3.jpg"></li>
+				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/4.jpg"></li>
+				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/5.jpg"></li>
 			  </ul>
 			  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
 				<i class="xi-angle-left" aria-hidden="true"></i>
@@ -319,8 +338,8 @@ $(function() {
 					<p>무주스키샵 최대 리프트권 할인혜택을 경험하세요.</p>
 				</div>
 				<div class="ep_thumb">
-					<div><img src="theme/choice/img/main/lift1.png"></div>
-					<!--div><img src="theme/choice/img/main/lift2.png"></div-->
+					<div><img loading="lazy" src="theme/choice/img/main/lift1.png"></div>
+					<!--div><img loading="lazy" src="theme/choice/img/main/lift2.png"></div-->
 				</div>
 			</li>
 		</ul>
@@ -329,7 +348,7 @@ $(function() {
 
 
 <section id="section07">
-	<h2 data-aos="fade-up" align="center"><img src="theme/choice/img/main/lift_price.png"></h2><br>
+	<h2 data-aos="fade-up" align="center"><img loading="lazy" src="theme/choice/img/main/lift_price.png"></h2><br>
 	
 			
 		
@@ -342,10 +361,10 @@ $(function() {
 		<h3 data-aos="fade-up" data-aos-delay="600">숙박할인쿠폰사용방법</h3>
 		
 		<ul data-aos="fade-up" data-aos-delay="700">
-			<li><img src="theme/choice/img/main/stay_step1.png" /></li>
-			<li><img src="theme/choice/img/main/stay_step2.png" /></li>
-			<li><img src="theme/choice/img/main/stay_step3.png" /></li>	
-			<li><img src="theme/choice/img/main/stay_step4.png" /></li>	
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step1.png" /></li>
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step2.png" /></li>
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step3.png" /></li>	
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step4.png" /></li>	
 		</ul>
 	</div>
 	<div class="bg2 item">
@@ -354,7 +373,7 @@ $(function() {
 			<h2 data-aos="fade-up" data-aos-delay="300">스키샵예약시 할인문자발송</h2>
 		</div>
 
-		<div class="mobile_slide_wrap" data-aos="fade-up" data-aos-delay="600"><img src="theme/choice/img/main/stay_phone.png"></div>
+		<div class="mobile_slide_wrap" data-aos="fade-up" data-aos-delay="600"><img loading="lazy" src="theme/choice/img/main/stay_phone.png"></div>
 	</div>
 </section>
 
@@ -363,7 +382,7 @@ $(function() {
         <ul>
             <li data-aos="flip-left">
                 <a href="https://mugok.co.kr/" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension8.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension8.jpg">
                 </a>
                 <div class="sky-comment">
                     <p class="sc-row">
@@ -379,27 +398,27 @@ $(function() {
             </li>
             <li data-aos="flip-left">
                 <a href="http://www.무주네버랜드.com" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension9.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension9.jpg">
                 </a>
             </li>
             <li data-aos="flip-left">
                 <a href="http://mujusketch.com" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension2.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension2.jpg">
                 </a>
             </li>
             <li data-aos="flip-left"  data-aos-delay="300">
                 <a href="https://m.place.naver.com/accommodation/20495007/home?entry=plt&x=127.7751785&y=35.8973196&filterType=%EC%97%85%EC%B2%B4&businessCategory=pension" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension4.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension4.jpg">
                 </a>
             </li>
             <li data-aos="flip-left">
                 <a href="http://rumine.kr/" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension5.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension5.jpg">
                 </a>
             </li>
             <li data-aos="flip-left">
                 <a href="http://www.guesthousemomo.com" target="_blank">
-                    <img src="theme/choice/img/main/stay_pension1.jpg">
+                    <img loading="lazy" src="theme/choice/img/main/stay_pension1.jpg">
                 </a>
             </li>
         </ul>
@@ -411,7 +430,7 @@ $(function() {
 		<div class="item">
 			<div class="title_wrap">
 				<h2>이제 원하는 시간에<br>강사도 미리 선택하세요</h2>
-				<p><img src="theme/choice/img/main/price_sc.png"><br /><br />
+				<p><img loading="lazy" src="theme/choice/img/main/price_sc.png"><br /><br />
 				•강습은 최소 1명, 최대 5명까지 가능합니다.<br />
 •다른 팀과 혼용하여 강습하지 않습니다.</p>
 			</div>
@@ -419,12 +438,12 @@ $(function() {
 		</div>
 						<div class="ep_thumb swiper myEquipSwiper">
 				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/1.jpg" alt="강습 번호 조끼를 입은 아이들과 강사"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/2.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/3.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/4.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/5.jpg"></li>
-					<li class="swiper-slide"><img src="theme/choice/img/main/sc/6.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/1.jpg" alt="강습 번호 조끼를 입은 아이들과 강사"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/2.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/3.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/4.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/5.jpg"></li>
+					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/6.jpg"></li>
 				  </ul>
 				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
 					<i class="xi-angle-left" aria-hidden="true"></i>
@@ -449,7 +468,7 @@ $(function() {
 		
 		<ul>
 			<li class="item1" data-aos="flip-left">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon1.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon1.png"></div>
 				<p class="desc">
 				예약신청을 진행하시면 고객님께<br>
 				예약문자가 발송되며, 이용일 1일전까지<br>
@@ -461,7 +480,7 @@ $(function() {
 				</div>
 			</li>
 			<li class="item2" data-aos="flip-left"  data-aos-delay="300">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon2.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon2.png"></div>
 				<p class="desc"><span>이용시간 1시간이전 방문</span>하셔서<br>
 				예약자성함을 말씀하시면 직원의 안내에<br>
 				따라 이용이 가능합니다.<br>
@@ -471,7 +490,7 @@ $(function() {
 				<div class="btn_confirm"><a href="https://naver.me/xmPiVlBV" target="_blank">초이스스키샵 찾아오시는 길</a></div>
 			</li>
 			<li class="item3" data-aos="flip-left"  data-aos-delay="600">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon3.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon3.png"></div>
 				<p class="desc">스키샵에서 결제를 완료하신 후,<br>
 				스탭의 안내에 따라 이동하셔서<br>
 				장비를 받으신후 이용하시면 됩니다</p>
@@ -519,7 +538,7 @@ $(window).load(function(){
 <div id="ft_fix02"><a href="https://www.kgrc.co.kr/selfcalc/"><img src="img/main/self.png" alt="셀프견적 바로가기"></a></div>
 
 <!-- 하단 시작 { -->
-<div id="ft"><img src="img/common/copy.jpg" width="1200" alt="무주스키샵 초이스렌탈 · 전북 무주군 설천면 구천동로 1058, 1층 · 대표 임철민 · 대표전화 010-5888-3421 · 사업자등록번호 154-39-01529 · 통신판매업 2025-전북무주-0049 · 전북은행 1021-02-4145065 임철민"></div>
+<div id="ft"><img src="img/common/copy.jpg" width="1200" loading="lazy" alt="무주스키샵 초이스렌탈 · 전북 무주군 설천면 구천동로 1058, 1층 · 대표 임철민 · 대표전화 010-5888-3421 · 사업자등록번호 154-39-01529 · 통신판매업 2025-전북무주-0049 · 전북은행 1021-02-4145065 임철민"></div>
 <script>
 $(function(){
 	AOS.init({   easing: 'ease-in-out-sine', duration:800, once : true });

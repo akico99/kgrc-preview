@@ -152,27 +152,46 @@ $(function() {
     <div class="swiper hero-swiper" role="region" aria-label="메인 배너">
         <ul class="swiper-wrapper">
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/1.jpg" width="800" height="1300" alt="">
+                    <img src="theme/choice/img/main/2026/m/1.jpg" fetchpriority="high" width="800" height="1300" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/2.jpg" width="800" height="1300" alt="">
+                    <img data-src="theme/choice/img/main/2026/m/2.jpg" width="800" height="1300" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/3.jpg" width="800" height="1300" alt="">
+                    <img data-src="theme/choice/img/main/2026/m/3.jpg" width="800" height="1300" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/4.jpg" width="800" height="1300" alt="">
+                    <img data-src="theme/choice/img/main/2026/m/4.jpg" width="800" height="1300" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/5.jpg" width="800" height="1300" alt="">
+                    <img data-src="theme/choice/img/main/2026/m/5.jpg" width="800" height="1300" alt="">
                 </li>
                             <li class="swiper-slide">
-                    <img src="theme/choice/img/main/2026/m/6.jpg" width="800" height="1300" alt="">
+                    <img data-src="theme/choice/img/main/2026/m/6.jpg" width="800" height="1300" alt="">
                 </li>
                     </ul>
         <div class="swiper-pagination"></div>
     </div>
 </div>
+<script>
+// 느린 휴대폰 망에서 첫 화면이 늦게 뜨지 않도록 첫 배너 사진을 먼저 받고, 나머지 배너 사진은 그다음에 받는다.
+// 아래쪽 사진 슬라이드(loading="lazy")는 페이지를 다 받은 뒤 이어서 받아, 넘길 때 빈칸이 보이지 않게 한다.
+(function () {
+    var first = document.querySelector('#section01 .swiper-slide img');
+    function loadRestOfBanner() {
+        document.querySelectorAll('#section01 img[data-src]').forEach(function (img) { img.src = img.getAttribute('data-src'); });
+    }
+    if (first.complete) {
+        loadRestOfBanner();
+    } else {
+        first.addEventListener('load', loadRestOfBanner);
+        first.addEventListener('error', loadRestOfBanner);
+    }
+    window.addEventListener('load', function () {
+        document.querySelectorAll('.myEquipSwiper img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+    });
+})();
+</script>
 
 <section id="sky_stats" class="sky-home-panel" aria-label="네이버 리뷰">
     <ul class="ss_list">
@@ -256,16 +275,16 @@ $(function() {
                 <div class="ep_thumb swiper myEquipSwiper" role="region" aria-label="렌탈 장비 사진">
                     <ul class="swiper-wrapper">
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/ski/1.jpg" class="img_fix" alt="렌탈 장비 사진 1">
+                            <img loading="lazy" src="theme/choice/img/main/ski/1.jpg" class="img_fix" alt="렌탈 장비 사진 1">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/ski/2.jpg" class="img_fix" alt="렌탈 장비 사진 2">
+                            <img loading="lazy" src="theme/choice/img/main/ski/2.jpg" class="img_fix" alt="렌탈 장비 사진 2">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/ski/3.jpg" class="img_fix" alt="렌탈 장비 사진 3">
+                            <img loading="lazy" src="theme/choice/img/main/ski/3.jpg" class="img_fix" alt="렌탈 장비 사진 3">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/ski/4.jpg" class="img_fix" alt="렌탈 장비 사진 4">
+                            <img loading="lazy" src="theme/choice/img/main/ski/4.jpg" class="img_fix" alt="렌탈 장비 사진 4">
                         </li>
                     </ul>
                     <button type="button" class="swiper-button-prev" aria-label="이전 사진"></button>
@@ -289,16 +308,16 @@ $(function() {
                 <div class="ep_thumb swiper myEquipSwiper" role="region" aria-label="렌탈 의류 사진">
                     <ul class="swiper-wrapper">
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/wear/1.jpg" class="img_fix" alt="렌탈 의류 사진 1">
+                            <img loading="lazy" src="theme/choice/img/main/wear/1.jpg" class="img_fix" alt="렌탈 의류 사진 1">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/wear/2.jpg" class="img_fix" alt="렌탈 의류 사진 2">
+                            <img loading="lazy" src="theme/choice/img/main/wear/2.jpg" class="img_fix" alt="렌탈 의류 사진 2">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/wear/3.jpg" class="img_fix" alt="렌탈 의류 사진 3">
+                            <img loading="lazy" src="theme/choice/img/main/wear/3.jpg" class="img_fix" alt="렌탈 의류 사진 3">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/wear/4.jpg" class="img_fix" alt="렌탈 의류 사진 4">
+                            <img loading="lazy" src="theme/choice/img/main/wear/4.jpg" class="img_fix" alt="렌탈 의류 사진 4">
                         </li>
                     </ul>
                     <button type="button" class="swiper-button-prev" aria-label="이전 사진"></button>
@@ -323,19 +342,19 @@ $(function() {
                 <div class="ep_thumb swiper myEquipSwiper" role="region" aria-label="안전장비 사진">
                     <ul class="swiper-wrapper">
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/safe/1.jpg" class="img_fix" alt="안전장비 사진 1">
+                            <img loading="lazy" src="theme/choice/img/main/safe/1.jpg" class="img_fix" alt="안전장비 사진 1">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/safe/2.jpg" class="img_fix" alt="안전장비 사진 2">
+                            <img loading="lazy" src="theme/choice/img/main/safe/2.jpg" class="img_fix" alt="안전장비 사진 2">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/safe/3.jpg" class="img_fix" alt="안전장비 사진 3">
+                            <img loading="lazy" src="theme/choice/img/main/safe/3.jpg" class="img_fix" alt="안전장비 사진 3">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/safe/4.jpg" class="img_fix" alt="안전장비 사진 4">
+                            <img loading="lazy" src="theme/choice/img/main/safe/4.jpg" class="img_fix" alt="안전장비 사진 4">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/safe/5.jpg" class="img_fix" alt="안전장비 사진 5">
+                            <img loading="lazy" src="theme/choice/img/main/safe/5.jpg" class="img_fix" alt="안전장비 사진 5">
                         </li>
                     </ul>
                     <button type="button" class="swiper-button-prev" aria-label="이전 사진"></button>
@@ -361,8 +380,8 @@ $(function() {
 					<p>무주스키샵 최대 리프트권 할인혜택을 경험하세요.</p>
 				</div>
 				<div class="ep_thumb">
-					<div><img src="theme/choice/img/main/lift1.png" class="img_fix"></div>
-					<!--div><img src="theme/choice/img/main/lift2.png" class="img_fix"></div-->
+					<div><img loading="lazy" src="theme/choice/img/main/lift1.png" class="img_fix"></div>
+					<!--div><img loading="lazy" src="theme/choice/img/main/lift2.png" class="img_fix"></div-->
 				</div>
 			</li>
 		</ul>
@@ -372,7 +391,7 @@ $(function() {
 
 
 <section id="section07">
-	<h2><img src="theme/choice/img/main/lift_price.png" class="img_fix"></h2>
+	<h2><img loading="lazy" src="theme/choice/img/main/lift_price.png" class="img_fix"></h2>
 
 	<div class="bg1 item">
 		<div class="title_wrap">
@@ -384,10 +403,10 @@ $(function() {
 		<h3>숙박할인쿠폰사용방법</h3>
 		
 		<ul>
-			<li><img src="theme/choice/img/main/stay_step1.png" class="img_fix" /></li>
-			<li><img src="theme/choice/img/main/stay_step2.png" class="img_fix" /></li>
-			<li><img src="theme/choice/img/main/stay_step3.png" class="img_fix" /></li>	
-			<li><img src="theme/choice/img/main/stay_step4.png" class="img_fix" /></li>	
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step1.png" class="img_fix" /></li>
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step2.png" class="img_fix" /></li>
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step3.png" class="img_fix" /></li>	
+			<li><img loading="lazy" src="theme/choice/img/main/stay_step4.png" class="img_fix" /></li>	
 		</ul>
 	</div>
 	<div class="bg2 item">
@@ -396,7 +415,7 @@ $(function() {
 			<h2>스키샵예약시<br />할인문자발송</h2>
 		</div>
 
-		<div class="mobile_slide_wrap"><img src="theme/choice/img/main/stay_phone.png" class="img_fix"></div>
+		<div class="mobile_slide_wrap"><img loading="lazy" src="theme/choice/img/main/stay_phone.png" class="img_fix"></div>
 	</div>
 </section>
 
@@ -404,7 +423,7 @@ $(function() {
     <ul>
         <li>
             <a href="https://mugok.co.kr/" target="_blank">
-                <img src="theme/choice/img/main/stay_pension8.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension8.jpg" class="img_fix">
             </a>
             <div class="sky-comment">
                 <p class="sc-row">
@@ -420,27 +439,27 @@ $(function() {
         </li>
         <li>
             <a href="http://www.무주네버랜드.com" target="_blank">
-                <img src="theme/choice/img/main/stay_pension9.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension9.jpg" class="img_fix">
             </a>
         </li>
         <li>
             <a href="http://mujusketch.com" target="_blank">
-                <img src="theme/choice/img/main/stay_pension2.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension2.jpg" class="img_fix">
             </a>
         </li>
         <li>
             <a href="https://m.place.naver.com/accommodation/20495007/home?entry=plt&x=127.7751785&y=35.8973196&filterType=%EC%97%85%EC%B2%B4&businessCategory=pension" target="_blank">
-                <img src="theme/choice/img/main/stay_pension4.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension4.jpg" class="img_fix">
             </a>
         </li>
         <li>
             <a href="http://rumine.kr/" target="_blank">
-                <img src="theme/choice/img/main/stay_pension5.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension5.jpg" class="img_fix">
             </a>
         </li>
         <li>
             <a href="http://www.guesthousemomo.com" target="_blank">
-                <img src="theme/choice/img/main/stay_pension1.jpg" class="img_fix">
+                <img loading="lazy" src="theme/choice/img/main/stay_pension1.jpg" class="img_fix">
             </a>
         </li>
     </ul>
@@ -452,7 +471,7 @@ $(function() {
 			<div class="title_wrap">
 				<h2>이제 원하는 시간에<br>강사도 미리 선택하세요</h2>
 				<p>
-				<img src="theme/choice/img/main/price_sc.png" width="95%"></p>
+				<img loading="lazy" src="theme/choice/img/main/price_sc.png" width="95%"></p>
 			</div>
 
 			<a href="http://sbski.co.kr" target="_blank">스키/보드 강습 예약하기 →</a><br><br>
@@ -460,22 +479,22 @@ $(function() {
                 <div class="ep_thumb swiper myEquipSwiper" role="region" aria-label="스키·보드 강습 사진">
                     <ul class="swiper-wrapper">
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/1.jpg" class="img_fix" alt="강습 번호 조끼를 입은 아이들과 강사">
+                            <img loading="lazy" src="theme/choice/img/main/sc/1.jpg" class="img_fix" alt="강습 번호 조끼를 입은 아이들과 강사">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/2.jpg" class="img_fix" alt="스키·보드 강습 사진 2">
+                            <img loading="lazy" src="theme/choice/img/main/sc/2.jpg" class="img_fix" alt="스키·보드 강습 사진 2">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/3.jpg" class="img_fix" alt="스키·보드 강습 사진 3">
+                            <img loading="lazy" src="theme/choice/img/main/sc/3.jpg" class="img_fix" alt="스키·보드 강습 사진 3">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/4.jpg" class="img_fix" alt="스키·보드 강습 사진 4">
+                            <img loading="lazy" src="theme/choice/img/main/sc/4.jpg" class="img_fix" alt="스키·보드 강습 사진 4">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/5.jpg" class="img_fix" alt="스키·보드 강습 사진 5">
+                            <img loading="lazy" src="theme/choice/img/main/sc/5.jpg" class="img_fix" alt="스키·보드 강습 사진 5">
                         </li>
                         <li class="swiper-slide">
-                            <img src="theme/choice/img/main/sc/6.jpg" class="img_fix" alt="스키·보드 강습 사진 6">
+                            <img loading="lazy" src="theme/choice/img/main/sc/6.jpg" class="img_fix" alt="스키·보드 강습 사진 6">
                         </li>
                     </ul>
                     <button type="button" class="swiper-button-prev" aria-label="이전 사진"></button>
@@ -495,7 +514,7 @@ $(function() {
 		
 		<ul>
 			<li class="item1">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon1.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon1.png"></div>
 				<p class="desc">
 				예약신청을 진행하시면 고객님께<br>
 				예약문자가 발송되며, 이용일 1일전까지<br>
@@ -506,7 +525,7 @@ $(function() {
 				</div>
 			</li>
 			<li class="item2">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon2.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon2.png"></div>
 				<p class="desc"><span>이용시간 1시간이전 방문</span>하셔서<br>
 				예약자성함을 말씀하시면 직원의 안내에<br>
 				따라 이용이 가능합니다.<br>
@@ -516,7 +535,7 @@ $(function() {
 				<div class="btn_confirm"><a href="https://naver.me/xmPiVlBV" target="_blank">초이스스키샵 찾아오시는 길</a></div>
 			</li>
 			<li class="item3">
-				<div class="icon"><img src="theme/choice/img/main/guide_icon3.png"></div>
+				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon3.png"></div>
 				<p class="desc">스키샵에서 결제를 완료하신 후,<br>
 				스탭의 안내에 따라 이동하셔서<br>
 				장비를 받으신후 이용하시면 됩니다</p>
