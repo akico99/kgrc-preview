@@ -58,8 +58,8 @@ border:1px solid #558ab7 !important;
 .hd_pops_footer button {margin-right:5px;padding:5px 10px;border:0;background:#393939;color:#fff}
 
 /* 상단 레이아웃 */
-#hd {position:fixed;left:0;top:0;width:100%;min-width:1400px;height:100px;background:rgba(255,255,255,0.95); z-index:9999; }
-#hd.fixed { background:rgba(255,255,255,1);  border-bottom:1px solid #2d89be; }
+#hd {position:fixed;left:0;top:0;width:100%;min-width:1400px;height:100px;background:rgba(0,0,0,0.75); z-index:9999; }
+#hd.fixed { background:rgba(0,0,0,1); }
 .hd_zindex {z-index:10 !important}
 #hd_h1 {position:absolute;font-size:0;line-height:0;overflow:hidden}
 #hd_wrapper {position:relative;margin:0 auto;padding:26px 0 27px;width:100%;zoom:1}
@@ -74,13 +74,11 @@ border:1px solid #558ab7 !important;
 #gnb ul:after {display:block;visibility:hidden;clear:both;content:""}
 #gnb li { float:left; }
 #gnb li + li { margin-left:25px;  }
-#gnb li a { display:inline-block; font-size:22px; }
-#gnb li a:hover { color:#2d89be; }
+#gnb li a { display:inline-block; font-size:22px; color:#fff; }
+#gnb li a:hover { color:#2ad2f6; }
 
-#gnb li a.hd_g1 { color:#f3073e; }
-#gnb li a.hd_g2 { color:#4093c8; }
-#gnb li a.hd_g3 { color:#6b8636 }
-#gnb li a.hd_g4 { color:#847405 }
+#gnb li a.hd_g2 { color:#ff1200; font-weight:bold; }
+#gnb li a.hd_g4 { color:#fff100; }
 
 /* 중간 레이아웃 */
 #wrapper {z-index:5;position:relative;min-width:1400px;zoom:1}
@@ -142,14 +140,14 @@ border:1px solid #558ab7 !important;
 
 #side_quick { position:fixed; right:10px; bottom:25%;z-index:999; }
 #side_quick li + li { margin-top:10px; }
-#side_quick img { border-radius:50%; }
+#side_quick img { display:block; }
 
 /* 하단 레이아웃 */
 #ft {min-width:1400px;padding:45px 0 120px;background:#303030;text-align:center;}
 
 #ft_fix { display:none; position:fixed; bottom:0; left:0; right:0; width:100%; z-index:99;  }
 
-#ft_fix02 {  position:fixed; bottom:0; left:0; right:0; width:100%; z-index:99; text-align:center; background:#f33a7a;  }
+#ft_fix02 {  position:fixed; bottom:0; left:0; right:0; width:100%; z-index:99; text-align:center; background:#d8247e;  }
 
 
 /* 게시물 선택복사 선택이동 */
