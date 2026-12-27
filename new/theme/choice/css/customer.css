@@ -237,7 +237,7 @@ f@charset "utf-8";
 #sky_stats .ss_label { font-size:20px; }
 #sky_stats .ss_value { margin-top:16px; font-size:76px; letter-spacing:-2px; }
 #sky_stats .ss_value span { margin-left:4px; font-size:30px; }
-#sky_diff { padding:160px 24px 150px; background-image:linear-gradient(180deg, #152357 0%, rgba(21,35,87,.8) 28%, rgba(21,35,87,.8) 72%, #152357 100%), url("../img/main/wear/2.jpg"); background-position:center; background-size:cover; }
+#sky_diff { padding:160px 24px 150px; background-image:linear-gradient(180deg, #152357 0%, rgba(21,35,87,.8) 28%, rgba(21,35,87,.8) 72%, #152357 100%), url("../img/main/diff_bg.jpg"); background-position:center; background-size:cover; }
 #sky_diff .sd_title span { font-size:40px; }
 #sky_diff .sd_title strong { margin-top:10px; font-size:120px; letter-spacing:-4px; }
 #sky_diff .sd_desc { max-width:600px; margin:40px auto 48px; font-size:22px; line-height:36px; }
