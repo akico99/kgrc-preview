@@ -130,7 +130,9 @@
 #sky_stats .ss_label { font-size:15px; }
 #sky_stats .ss_value { margin-top:10px; font-size:44px; letter-spacing:-1px; }
 #sky_stats .ss_value span { margin-left:3px; font-size:20px; }
-#sky_diff { padding:100px 24px 90px; background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 25%, rgba(12,26,37,.8) 75%, #0c1a25 100%), url("../img/main/diff_bg.jpg"); background-position:center; background-size:cover; }
+/* 배경 사진은 첫 배너 사진을 받은 뒤(html.banner-ready) 받는다. */
+#sky_diff { padding:100px 24px 90px; background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 25%, rgba(12,26,37,.8) 75%, #0c1a25 100%); background-position:center; background-size:cover; }
+.banner-ready #sky_diff { background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 25%, rgba(12,26,37,.8) 75%, #0c1a25 100%), url("../img/main/diff_bg.jpg"); }
 #sky_diff .sd_title span { font-size:24px; }
 #sky_diff .sd_title strong { margin-top:6px; font-size:clamp(50px, 18vw, 76px); letter-spacing:-3px; }
 #sky_diff .sd_desc { margin:24px 0 30px; font-size:16px; line-height:26px; }
