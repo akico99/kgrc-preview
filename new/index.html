@@ -93,12 +93,12 @@ $(function() {
 		<div id="gnb">
 			<h2>메인메뉴</h2>
 				<ul> 
-				<li><a href="#sky-equip">장비렌탈</a></li>
-				<li><a href="#sky-clothes">의류렌탈</a></li>
-				<li><a href="#section05">리프트권</a></li>
-				<li><a href="#sky_room">숙박할인</a></li>
-				<li><a href="#section10">강습안내</a></li>
-				<li><a href="#section11">이용안내</a></li>
+				<li><a href="#c_equip">장비렌탈</a></li>
+				<li><a href="#c_wear">의류렌탈</a></li>
+				<li><a href="#c_lift">리프트권</a></li>
+				<li><a href="#c_stay">숙박할인</a></li>
+				<li><a href="#c_lesson">강습안내</a></li>
+				<li><a href="#c_guide">이용안내</a></li>
 				<li><a href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_01" class="hd_g1">견적신청</a></li>
 				<li><a href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_02" class="hd_g2">예약신청</a></li>
 				<li><a href="https://www.kgrc.co.kr/bbs/board.php?bo_table=04_02" class="hd_g3">예약확인</a></li>
@@ -205,301 +205,196 @@ $(function() {
     </div>
 </section>
 
-<section id="sky_video" class="sky-home-panel" aria-labelledby="sky_video_title">
-    <div class="sv_text" data-aos="fade-up">
-        <p class="sv_kicker">매장 미리보기</p>
-        <h2 id="sky_video_title">
-            오시기 전에<br>
-            <span>초이스스키샵</span>을<br>
-            먼저 둘러보세요
-        </h2>
-    </div>
-    <div class="sv_stage" data-aos="fade-up" data-aos-delay="300">
-        <div class="sv_frame">
-            <div id="sky_video_player" class="sv_player" data-youtube-id="QVdP6etrZtU"></div>
-            <a class="sv_poster" href="https://youtu.be/QVdP6etrZtU" target="_blank" rel="noopener">
-                <img src="https://i.ytimg.com/vi/QVdP6etrZtU/maxresdefault.jpg" alt="" loading="lazy">
-                <span class="sv_play_icon" aria-hidden="true"></span>
-                <span class="sound_only">초이스스키샵 매장 영상 보기</span>
-                <span class="sv_ytlink">유튜브에서 보기</span>
-            </a>
-        </div>
-    </div>
+<!-- '후기 확인하기' 아래는 기존 초이스스키샵(kgrc.co.kr) 메인 배치와 색을 따른다. -->
+<section id="c_benefit" class="c_sec">
+	<h2 data-aos="fade-up"><strong>초이스</strong>가 자부하는 <strong>고객을 위한 혜택</strong>!!</h2>
+	<ul data-aos="fade-up">
+		<li>첫째, <b>무주에서 고급장비와 신상의류를 <mark>가장 저렴하게!</mark></b></li>
+		<li>둘째, <b>제휴펜션 주중20%, 주말10% <mark>할인쿠폰 제공!!</mark></b></li>
+		<li>셋째, <b>고객이 <mark>강사를 직접 선택</mark>하는 플랫폼 제공!!</b></li>
+		<li>넷째, <b>리프트권 <mark>최대할인!!</mark></b></li>
+	</ul>
 </section>
 
-<section id="section04">
-	<div class="container">
-		<h2 class="service_tit" data-aos="fade-up"><strong>20,000<small>원</small></strong><span>고급의류·프리미엄의류 <em>주중·주말 같은 가격</em></span></h2>
+<section id="c_equip" class="c_sec c_info">
+	<div class="c_text">
+		<div class="c_inner" data-aos="fade-up">
+			<p class="c_kicker">무주에서 가장 가성비 좋고 고급장비를 찾는다면?</p>
+			<h2 class="c_title"><span class="c_season">26/27<small>season</small></span>장비렌탈</h2>
+			<div class="c_card">
+				<ul class="c_prices">
+					<li><span class="c_pill">스키/스노우보드</span><strong>20,000<small>원</small></strong></li>
+					<li><span class="c_pill">스키에이트</span><strong>20,000<small>원</small></strong></li>
+				</ul>
+				<p class="c_same">주중,주말 가격은 동일합니다</p>
+				<a class="c_cta" href="https://www.kgrc.co.kr/selfcalc/"><strong>얼마나 쌀까?</strong><span>셀프견적으로 타샵과 비교하기<i class="c_arrow" aria-hidden="true"></i></span></a>
+			</div>
+		</div>
+	</div>
+	<div class="c_photo swiper myEquipSwiper" role="region" aria-label="렌탈 장비 사진">
+		<ul class="swiper-wrapper">
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_ski/1.jpg" width="900" height="1000" alt="렌탈 장비 사진 1"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_ski/2.jpg" width="900" height="1000" alt="렌탈 장비 사진 2"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_ski/3.jpg" width="900" height="1000" alt="렌탈 장비 사진 3"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_ski/4.jpg" width="900" height="1000" alt="렌탈 장비 사진 4"></li>
+		</ul>
+		<button type="button" class="swiper-nav-btn swiper-button-prev equip-prev"><i class="xi-angle-left" aria-hidden="true"></i><span class="sound_only">이전 사진</span></button>
+		<button type="button" class="swiper-nav-btn swiper-button-next equip-next"><i class="xi-angle-right" aria-hidden="true"></i><span class="sound_only">다음 사진</span></button>
+	</div>
+</section>
 
-		<ul class="sky_equipment_list">
-			<li id="sky-equip" data-aos="fade-up">
-				<div class="ep_info">
-					<div class="num">01</div>
-					<h3> <span>주중·주말</span> 같은 가격 <span>장비</span></h3>
-					<p>초이스스키샵은<br>
-					스키·스노우보드와 부츠를<br />
-					주중·주말 같은 가격으로 렌탈합니다.</p>
-					<table class="price_tbl"><thead><tr><th colspan="2">고급장비</th></tr><tr class="sub"><th>주중</th><th>주말</th></tr></thead><tbody><tr><td>20,000 원</td><td>20,000 원</td></tr></tbody></table><br /><br /><br />
-					<a href="https://m.place.naver.com/place/11068854/review/visitor" target="_blank">네이버 방문자 리뷰 보기 →</a>
+<section id="c_wear" class="c_sec c_info">
+	<div class="c_photo swiper myEquipSwiper" role="region" aria-label="렌탈 의류 사진">
+		<ul class="swiper-wrapper">
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/1.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 1"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/2.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 2"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/3.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 3"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/4.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 4"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/5.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 5"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_wear/6.jpg" width="900" height="1000" alt="렌탈 의류 거울샷 6"></li>
+		</ul>
+		<button type="button" class="swiper-nav-btn swiper-button-prev equip-prev"><i class="xi-angle-left" aria-hidden="true"></i><span class="sound_only">이전 사진</span></button>
+		<button type="button" class="swiper-nav-btn swiper-button-next equip-next"><i class="xi-angle-right" aria-hidden="true"></i><span class="sound_only">다음 사진</span></button>
+	</div>
+	<div class="c_text">
+		<div class="c_inner" data-aos="fade-up">
+			<p class="c_kicker">무주에서 가장 가성비 좋고 트렌디한 의류를 찾는다면?</p>
+			<h2 class="c_title"><span class="c_season">26/27<small>season</small></span>의류렌탈</h2>
+			<div class="c_card">
+				<ul class="c_prices">
+					<li><span class="c_pill">고급의류</span><strong>20,000<small>원</small></strong></li>
+					<li><span class="c_pill">프리미엄의류</span><strong>20,000<small>원</small></strong></li>
+				</ul>
+				<p class="c_same"><span class="c_badge">개장기념<b>할인</b>이벤트</span>주중/주말 가격은 동일합니다</p>
+				<a class="c_cta" href="https://m.place.naver.com/place/11068854/review/visitor" target="_blank" rel="noopener"><span>26/27 시즌 의류 렌탈 리뷰<i class="c_arrow" aria-hidden="true"></i></span></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="c_safe" class="c_sec c_info">
+	<div class="c_text">
+		<div class="c_inner" data-aos="fade-up">
+			<p class="c_kicker">안전을 위해 선택이 아닌 필수장비입니다!</p>
+			<h2 class="c_title">보호대/헬멧/고글</h2>
+			<div class="c_card">
+				<ul class="c_prices c_prices4">
+					<li><span class="c_pill">보호대</span><strong>5,000<small>원</small></strong></li>
+					<li><span class="c_pill">바이저헬멧</span><strong>15,000<small>원</small></strong></li>
+					<li><span class="c_pill">헬멧</span><strong>10,000<small>원</small></strong></li>
+					<li><span class="c_pill">고글</span><strong>10,000<small>원</small></strong></li>
+				</ul>
+				<ul class="c_notes">
+					<li>주중,주말 가격은 동일합니다</li>
+					<li>바이저헬멧은 헬멧+고글 일체형</li>
+					<li>보호대는 엉덩이+무릎보호대 구성</li>
+					<li>헬멧/고글은 개별요금입니다</li>
+				</ul>
+				<div class="c_tip">
+					<span class="c_q" aria-hidden="true">?</span>
+					<p>헬멧은 사고시 뇌손상 감소, 안정성확보를 도와주고 있어요<br>고글은 사고시 안구보호, 시력보호를 도와주고 있어요<br>보호대는 각 부위의 충격을 최소화 해주는 역할을 합니다 (스키는 필요없어요)</p>
 				</div>
-				<div class="ep_thumb swiper myEquipSwiper">
-				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/1.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/2.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/3.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/ski/4.jpg"></li>
-				  </ul>
-				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
-					<i class="xi-angle-left" aria-hidden="true"></i>
-					<span class="sound_only">이전 이미지</span>
-				  </button>
-				  <button type="button" class="swiper-nav-btn swiper-button-next equip-next">
-					<i class="xi-angle-right" aria-hidden="true"></i>
-					<span class="sound_only">다음 이미지</span>
-				  </button>
+			</div>
+		</div>
+	</div>
+	<div class="c_photo swiper myEquipSwiper" role="region" aria-label="안전장비 사진">
+		<ul class="swiper-wrapper">
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_safe/1.jpg" width="900" height="1000" alt="안전장비 사진 1"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_safe/2.jpg" width="900" height="1000" alt="안전장비 사진 2"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_safe/3.jpg" width="900" height="1000" alt="안전장비 사진 3"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_safe/4.jpg" width="900" height="1000" alt="안전장비 사진 4"></li>
+			<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/c_safe/5.jpg" width="900" height="1000" alt="안전장비 사진 5"></li>
+		</ul>
+		<button type="button" class="swiper-nav-btn swiper-button-prev equip-prev"><i class="xi-angle-left" aria-hidden="true"></i><span class="sound_only">이전 사진</span></button>
+		<button type="button" class="swiper-nav-btn swiper-button-next equip-next"><i class="xi-angle-right" aria-hidden="true"></i><span class="sound_only">다음 사진</span></button>
+	</div>
+</section>
+
+<section id="c_lesson" class="c_sec">
+	<p class="c_lead" data-aos="fade-up">고객의 입장에서 <mark>가장 좋은 강습법</mark>을 찾는다면?</p>
+	<h2 class="c_head" data-aos="fade-up">강습비는 내가 내는데 <em>강사선택</em>은 못한다?</h2>
+	<p class="c_sub" data-aos="fade-up"><mark>초이스스키는 이 당연한 질문에서 시작했습니다</mark></p>
+	<p class="c_desc" data-aos="fade-up">원하는 날짜에 원하는 수준의 강사를 직접 선택할 수 있습니다<br>고객의 평가에 의한 인센티브도입으로 처음부터 끝까지 책임지겠습니다</p>
+	<div class="c_phone">
+		<p class="c_bubble c_bubble1" data-aos="flip-left">맞춤형 통합검색</p>
+		<p class="c_bubble c_bubble2" data-aos="flip-left" data-aos-delay="300">강습평가보상 실시</p>
+		<p class="c_bubble c_bubble3" data-aos="flip-left" data-aos-delay="300">실시간 스케줄</p>
+		<img loading="lazy" src="theme/choice/img/main/lesson_phone.jpg" width="600" height="700" alt="강사를 골라 예약하는 강습예약 화면">
+	</div>
+	<a class="c_lesson_btn" href="http://sbski.co.kr" target="_blank">직접 강사검색하고 내게 맞는 <b>강습예약하기</b></a>
+</section>
+
+<section id="c_stay" class="c_sec">
+	<div class="c_wrap">
+		<p class="c_lead" data-aos="fade-up">스키장 갈때 가장 <mark>가성비 좋게 숙박</mark>이용방법은 ?</p>
+		<h2 class="c_head" data-aos="fade-up">초이스예약시 <em>숙박할인쿠폰</em> 제공!!</h2>
+		<p class="c_sub" data-aos="fade-up"><mark>스키샵이용시 제휴펜션 할인쿠폰을 문자로 보내드립니다</mark></p>
+		<p class="c_desc" data-aos="fade-up">전송받으신 숙박할인쿠폰은 제휴펜션에 보여주시면 최대 <b>20%할인</b>을 받으실수 있어요<small>(주중숙박기준)</small></p>
+		<ul class="c_pensions">
+			<li data-aos="flip-left">
+				<a href="https://mugok.co.kr/" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img4.jpg" width="585" height="450" alt="무곡 010-9813-3421"></a>
+				<div class="sky-comment">
+					<p class="sc-row">
+						<span>겨울시즌 자체 할인</span>
+						<span class="sc-prices">
+							<span>주중 <b>30%</b></span>
+							<i></i>
+							<span>주말 <b>20%</b></span>
+						</span>
+					</p>
+					<p class="sc-note">※ 스키샵 쿠폰과 중복 할인 불가</p>
 				</div>
 			</li>
+			<li data-aos="flip-left"><a href="http://www.무주네버랜드.com" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img5.jpg" width="585" height="450" alt="네버랜드 010-5322-9030"></a></li>
+			<li data-aos="flip-left"><a href="http://mujusketch.com" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img1.jpg" width="585" height="450" alt="스케치펜션 010-4747-6747"></a></li>
+			<li data-aos="flip-left" data-aos-delay="300"><a href="https://m.place.naver.com/accommodation/20495007/home?entry=plt&x=127.7751785&y=35.8973196&filterType=%EC%97%85%EC%B2%B4&businessCategory=pension" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img2.jpg" width="585" height="450" alt="로베펜션 010-4656-1048"></a></li>
+			<li data-aos="flip-left"><a href="http://rumine.kr/" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img8.jpg" width="585" height="450" alt="루마인펜션 010-9000-9396"></a></li>
+			<li data-aos="flip-left" data-aos-delay="300"><a href="http://www.guesthousemomo.com" target="_blank"><img loading="lazy" src="theme/choice/img/main/5_img3.jpg" width="585" height="450" alt="모모펜션 010-5401-2408"></a></li>
+		</ul>
+	</div>
+</section>
 
-			<li id="sky-clothes" data-aos="fade-up">
-				<div class="ep_info">
-					<div class="num">02</div>
-					<h3> <span>주중·주말</span> 같은 가격 <span>의류</span></h3>
-					<p>초이스스키샵은<br>
-					고급의류와 프리미엄의류를<br>
-					주중·주말 모두 20,000원에 렌탈합니다.</p>
-					<table class="price_tbl"><thead><tr><th colspan="2">고급의류</th><th colspan="2">프리미엄의류</th></tr><tr class="sub"><th>주중</th><th>주말</th><th>주중</th><th>주말</th></tr></thead><tbody><tr><td>20,000 원</td><td>20,000 원</td><td>20,000 원</td><td>20,000 원</td></tr></tbody></table><br /><br /><br />
-					<a href="https://m.blog.naver.com/ebdl789/224135271372" target="_blank">25/26시즌 의류렌탈 후기 →</a>
-				</div>
-				
-				<div class="ep_thumb swiper myEquipSwiper">
-				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/1.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/2.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/3.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/wear/4.jpg"></li>
-				  </ul>
-				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
-					<i class="xi-angle-left" aria-hidden="true"></i>
-					<span class="sound_only">이전 이미지</span>
-				  </button>
-				  <button type="button" class="swiper-nav-btn swiper-button-next equip-next">
-					<i class="xi-angle-right" aria-hidden="true"></i>
-					<span class="sound_only">다음 이미지</span>
-				  </button>
-				</div>
-			</li>
+<section id="c_lift" class="c_sec">
+	<p class="c_lead" data-aos="fade-up"><mark>리프트권 할인</mark>과 <mark>결제 방법</mark>은?</p>
+	<h2 class="c_head" data-aos="fade-up">왜 리프트권도 <em>초이스</em>일까요?</h2>
+	<div class="c_tickets" data-aos="fade-up"><img loading="lazy" src="theme/choice/img/main/lift_tickets.jpg" width="840" height="376" alt="최저가보상 권종에 따라 최대 27% 할인, 최대할인 무주스키장 최대할인혜택"></div>
+	<p class="c_sub" data-aos="fade-up"><mark>초이스스키에서는 다 됩니다</mark></p>
+	<p class="c_label" data-aos="fade-up">2026/27 리프트요금안내</p>
+	<div class="c_table" data-aos="fade-up"><img loading="lazy" src="theme/choice/img/main/lift_price.png" alt="2026/27 리프트권 3시간·4시간·6시간 주중·주말 대인·소인 요금표"></div>
+</section>
 
-			<li id="sky-safety" data-aos="fade-up">
-			<div class="ep_info">
-				<div class="num">03</div>
-				<h3>주중·주말 같은 가격 <span>안전장비</span></h3>
-				<p>헬멧은 넘어졌을 때 머리를, 고글은 눈을 보호합니다.<br>
-				보호대는 엉덩이와 무릎의 충격을 줄여 줍니다.<br />
-				안전장비도 주중·주말 같은 가격입니다.</p>
-				<table class="price_tbl"><thead><tr><th>보호대</th><th>바이저헬멧</th><th>헬멧</th><th>고글</th></tr></thead><tbody><tr><td>5,000 원</td><td>15,000 원</td><td>10,000 원</td><td>10,000 원</td></tr></tbody></table><br />
+<section id="c_guide" class="c_sec">
+	<h2 class="c_guide_title" data-aos="fade-up">초이스스키샵 <mark>이용하기</mark> A to Z</h2>
+	<ul>
+		<li data-aos="flip-left">
+			<h3>예약하기</h3>
+			<p class="desc">예약신청을 진행하시면 고객님께 <b>예약문자</b>가<br>발송되며, 이용일 1일전까지 <span>계약금 5만원입금</span>후<br>현장방문하시면 됩니다.</p>
+			<div class="c_btns">
+				<a class="c_btn c_btn_teal" href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_02">계좌예약하기</a>
+				<a class="c_btn c_btn_green" href="https://booking.naver.com/booking/5/bizes/791512/items/4701786" target="_blank">N페이 예약하기</a>
 			</div>
-			
-			<div class="ep_thumb swiper myEquipSwiper">
-			  <ul class="swiper-wrapper">
-				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/1.jpg"></li>
-				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/2.jpg"></li>
-				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/3.jpg"></li>
-				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/4.jpg"></li>
-				<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/safe/5.jpg"></li>
-			  </ul>
-			  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
-				<i class="xi-angle-left" aria-hidden="true"></i>
-				<span class="sound_only">이전 이미지</span>
-			  </button>
-			  <button type="button" class="swiper-nav-btn swiper-button-next equip-next">
-				<i class="xi-angle-right" aria-hidden="true"></i>
-				<span class="sound_only">다음 이미지</span>
-			  </button>
-			</div>
+			<img loading="lazy" src="theme/choice/img/main/c_guide/1.jpg" width="720" height="600" alt="카운터에서 안내하는 초이스스키샵 직원">
 		</li>
-
-		</ul>
-	</div>
-</section>
-
-
-
-<section id="section05">
-	<div class="container">
-
-		<ul class="sky_equipment_list type02"  data-aos="fade-up">
-			<li>
-				<div class="ep_info">
-					<div class="num">04</div>
-					<h3>리프트권 할인</h3>
-					<p>무주스키샵 최대 리프트권 할인혜택을 경험하세요.</p>
-				</div>
-				<div class="ep_thumb">
-					<div><img loading="lazy" src="theme/choice/img/main/lift1.png"></div>
-					<!--div><img loading="lazy" src="theme/choice/img/main/lift2.png"></div-->
-				</div>
-			</li>
-		</ul>
-	</div>
-</section>
-
-
-<section id="section07">
-	<h2 data-aos="fade-up" align="center"><img loading="lazy" src="theme/choice/img/main/lift_price.png"></h2><br>
-	
-			
-		
-	<div id="sky_room" class="bg1 item">
-		<div class="title_wrap">
-			<h2 data-aos="fade-up">숙박할인이벤트</h2>
-			<p data-aos="fade-up" data-aos-delay="300">스키샵 예약확정시 제휴펜션할인혜택을 받을 수 있습니다</p>
-		</div>
-
-		<h3 data-aos="fade-up" data-aos-delay="600">숙박할인쿠폰사용방법</h3>
-		
-		<ul data-aos="fade-up" data-aos-delay="700">
-			<li><img loading="lazy" src="theme/choice/img/main/stay_step1.png" /></li>
-			<li><img loading="lazy" src="theme/choice/img/main/stay_step2.png" /></li>
-			<li><img loading="lazy" src="theme/choice/img/main/stay_step3.png" /></li>	
-			<li><img loading="lazy" src="theme/choice/img/main/stay_step4.png" /></li>	
-		</ul>
-	</div>
-	<div class="bg2 item">
-		<div class="title_wrap">
-			<p data-aos="fade-up">제휴펜션에 보여주시면 할인혜택제공</p>
-			<h2 data-aos="fade-up" data-aos-delay="300">스키샵예약시 할인문자발송</h2>
-		</div>
-
-		<div class="mobile_slide_wrap" data-aos="fade-up" data-aos-delay="600"><img loading="lazy" src="theme/choice/img/main/stay_phone.png"></div>
-	</div>
-</section>
-
-<section id="section08">
-    <div class="container">
-        <ul>
-            <li data-aos="flip-left">
-                <a href="https://mugok.co.kr/" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension8.jpg">
-                </a>
-                <div class="sky-comment">
-                    <p class="sc-row">
-                        <span>겨울시즌 자체 할인</span>
-                        <span class="sc-prices">
-                            <span>주중 <b>30%</b></span>
-                            <i></i>
-                            <span>주말 <b>20%</b></span>
-                        </span>
-                    </p>
-                    <p class="sc-note">※ 스키샵 쿠폰과 중복 할인 불가</p>
-                </div>
-            </li>
-            <li data-aos="flip-left">
-                <a href="http://www.무주네버랜드.com" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension9.jpg">
-                </a>
-            </li>
-            <li data-aos="flip-left">
-                <a href="http://mujusketch.com" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension2.jpg">
-                </a>
-            </li>
-            <li data-aos="flip-left"  data-aos-delay="300">
-                <a href="https://m.place.naver.com/accommodation/20495007/home?entry=plt&x=127.7751785&y=35.8973196&filterType=%EC%97%85%EC%B2%B4&businessCategory=pension" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension4.jpg">
-                </a>
-            </li>
-            <li data-aos="flip-left">
-                <a href="http://rumine.kr/" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension5.jpg">
-                </a>
-            </li>
-            <li data-aos="flip-left">
-                <a href="http://www.guesthousemomo.com" target="_blank">
-                    <img loading="lazy" src="theme/choice/img/main/stay_pension1.jpg">
-                </a>
-            </li>
-        </ul>
-    </div>
-</section>
-
-<section id="section10" data-aos="fade-up">
-	<div class="container">
-		<div class="item">
-			<div class="title_wrap">
-				<h2>이제 원하는 시간에<br>강사도 미리 선택하세요</h2>
-				<p><img loading="lazy" src="theme/choice/img/main/price_sc.png"><br /><br />
-				•강습은 최소 1명, 최대 5명까지 가능합니다.<br />
-•다른 팀과 혼용하여 강습하지 않습니다.</p>
+		<li data-aos="flip-left" data-aos-delay="300">
+			<h3>스키샵 방문하기</h3>
+			<p class="desc">이용시간 <span>1시간이전 방문</span>하셔서 예약자성함을<br>말씀하시면 직원의 안내에 따라 이용이 가능합니다.<br><strong>스키샵주소</strong><br>전북 무주군 설천면 구천동로 1058</p>
+			<div class="c_btns">
+				<a class="c_btn c_btn_orange" href="https://naver.me/xmPiVlBV" target="_blank">초이스스키샵 찾아오시는 길</a>
 			</div>
-			<a href="http://sbski.co.kr" target="_blank">스키/보드 강습 예약하기 →</a>
-		</div>
-						<div class="ep_thumb swiper myEquipSwiper">
-				  <ul class="swiper-wrapper">
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/1.jpg" alt="강습 번호 조끼를 입은 아이들과 강사"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/2.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/3.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/4.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/5.jpg"></li>
-					<li class="swiper-slide"><img loading="lazy" src="theme/choice/img/main/sc/6.jpg"></li>
-				  </ul>
-				  <button type="button" class="swiper-nav-btn swiper-button-prev equip-prev">
-					<i class="xi-angle-left" aria-hidden="true"></i>
-					<span class="sound_only">이전 이미지</span>
-				  </button>
-				  <button type="button" class="swiper-nav-btn swiper-button-next equip-next">
-					<i class="xi-angle-right" aria-hidden="true"></i>
-					<span class="sound_only">다음 이미지</span>
-				  </button>
-				</div>
-
-	</div>
-</section>
-
-<section id="section11">
-	<div class="container">
-		
-		<div class="title_wrap" data-aos="fade-up">
-			<h2>스키샵 이용안내</h2>
-			<p>스키장이용시 아래 내용을 숙지하시면 보다 편리하게<br>즐기실 수 있습니다.</p>
-		</div>
-		
-		<ul>
-			<li class="item1" data-aos="flip-left">
-				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon1.png"></div>
-				<p class="desc">
-				예약신청을 진행하시면 고객님께<br>
-				예약문자가 발송되며, 이용일 1일전까지<br>
-				<span>계약금 5만원 입금</span> 후 현장방문하시면 됩니다.</p>
-
-				<div class="btn_confirm">
-					<div><a href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_02">계좌예약하기</a></div>
-					<div><a href="https://booking.naver.com/booking/5/bizes/791512/items/4701786" class="btn_npay" target="_blank">N페이예약하기</a></div>
-				</div>
-			</li>
-			<li class="item2" data-aos="flip-left"  data-aos-delay="300">
-				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon2.png"></div>
-				<p class="desc"><span>이용시간 1시간이전 방문</span>하셔서<br>
-				예약자성함을 말씀하시면 직원의 안내에<br>
-				따라 이용이 가능합니다.<br>
-				<strong>스키샵주소</strong><br />
-				전북 무주군 설천면 구천동로 1058</p>
-
-				<div class="btn_confirm"><a href="https://naver.me/xmPiVlBV" target="_blank">초이스스키샵 찾아오시는 길</a></div>
-			</li>
-			<li class="item3" data-aos="flip-left"  data-aos-delay="600">
-				<div class="icon"><img loading="lazy" src="theme/choice/img/main/guide_icon3.png"></div>
-				<p class="desc">스키샵에서 결제를 완료하신 후,<br>
-				스탭의 안내에 따라 이동하셔서<br>
-				장비를 받으신후 이용하시면 됩니다</p>
-				<div class="btn_confirm"><a href="https://map.naver.com/v5/search/%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EC%8B%AC%EA%B3%A1%EB%A6%AC%201294/address/14220204.092954468,4285707.247987177,%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EC%8B%AC%EA%B3%A1%EB%A6%AC%201294,jibun?c=14220159.4874739,4285714.5354085,18.26,0,0,0,dh&isCorrectAnswer=true" target="_blank">장비분출/반납장소 찾아가기</a></div>
-			</li>
-		</ul>
-
-	</div>
+			<img loading="lazy" src="theme/choice/img/main/c_guide/2.jpg" width="720" height="600" alt="초이스스키샵 매장 외관">
+		</li>
+		<li data-aos="flip-left" data-aos-delay="600">
+			<h3>스키장 즐기기</h3>
+			<p class="desc">스키샵에서 결제를 완료하신 후,<br>스탭의 안내에 따라 이동하셔서 장비를 받으신후<br>이용하시면 됩니다.</p>
+			<div class="c_btns">
+				<a class="c_btn c_btn_blue" href="https://map.naver.com/v5/search/%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EC%8B%AC%EA%B3%A1%EB%A6%AC%201294/address/14220204.092954468,4285707.247987177,%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EB%AC%B4%EC%A3%BC%EA%B5%B0%20%EC%84%A4%EC%B2%9C%EB%A9%B4%20%EC%8B%AC%EA%B3%A1%EB%A6%AC%201294,jibun?c=14220159.4874739,4285714.5354085,18.26,0,0,0,dh&isCorrectAnswer=true" target="_blank">장비분출 / 반납장소 찾아가기</a>
+			</div>
+			<img loading="lazy" src="theme/choice/img/main/c_guide/3.jpg" width="720" height="600" alt="슬로프에서 손을 든 스키어">
+		</li>
+	</ul>
 </section>
 
 <script src="theme/choice/js/main.js"></script>
-<script src="theme/choice/js/store_video.js" defer></script>
 
 <script>
 $(function(){

@@ -237,14 +237,12 @@ f@charset "utf-8";
 #sky_stats .ss_label { font-size:20px; }
 #sky_stats .ss_value { margin-top:16px; font-size:76px; letter-spacing:-2px; }
 #sky_stats .ss_value span { margin-left:4px; font-size:30px; }
-/* '후기 확인하기' 아래(매장 영상부터)는 8차 남색 그대로라, 이 섹션 아래쪽을 남색으로 이어 준다. */
-#sky_diff { padding:160px 24px 150px; background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 28%, rgba(12,26,37,.8) 72%, #152357 100%), url("../img/main/diff_bg.jpg"); background-position:center; background-size:cover; }
+#sky_diff { padding:160px 24px 150px; background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 28%, rgba(12,26,37,.8) 72%, #0c1a25 100%), url("../img/main/diff_bg.jpg"); background-position:center; background-size:cover; }
 #sky_diff .sd_title span { font-size:40px; }
 #sky_diff .sd_title strong { margin-top:10px; font-size:120px; letter-spacing:-4px; }
 #sky_diff .sd_desc { max-width:600px; margin:40px auto 48px; font-size:22px; line-height:36px; }
 #sky_diff .sd_btn { padding:13px 44px; font-size:20px; }
 #sky_video { padding:30px 24px 120px; }
-#sky_video { background-color:#152357; }
 #sky_video .sv_kicker { margin-bottom:32px; padding:7px 22px; font-size:20px; }
 #sky_video h2 { font-size:72px; line-height:94px; letter-spacing:-1px; }
 #sky_video .sv_stage { width:clamp(652px, calc((100vh - 252px) * 16 / 9 + 12px), 1200px); margin-top:56px; }
@@ -286,41 +284,20 @@ f@charset "utf-8";
 
 
 
-#section08 {
-  text-align:center;
-  padding:120px 0 80px;
-}
-
-#section08 h2 {
-  margin-bottom:50px;
-  font-size:35px;
-  color:#2f2f2f;
-}
-
 /* ✅ ul을 그리드 컨테이너로 */
-#section08 ul {
+#c_stay .c_pensions {
   display:grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); /* 기본 2열 */
-  gap:40px;             /* 아이템 간 간격 */
+  gap:30px;             /* 아이템 간 간격 */
   justify-content:center;
   padding:0;
   margin:0 auto;
   list-style:none;
 }
 
-/* 기본 li 스타일 */
-#section08 ul li {
-  /* float, margin-left 필요 없음 */
-}
-
-/* ✅ full 클래스가 붙으면 한 줄 꽉 차게 */
-#section08 ul li.full {
-  grid-column: 1 / -1;  /* 양쪽 전체 컬럼 span */
-}
-
 /* 이미지 정렬 */
-#section08 ul li img {
-  max-width:100%;
+#c_stay .c_pensions li img {
+  width:100%;
   height:auto;
   display:block;
   margin:0 auto;
@@ -328,7 +305,7 @@ f@charset "utf-8";
 
 
 /* 제휴펜션 할인 안내 */
-#section08 .sky-comment {
+#c_stay .sky-comment {
     box-sizing:border-box;
     width:100%;
     margin:10px 0 0;
@@ -340,13 +317,13 @@ f@charset "utf-8";
     letter-spacing:-0.4px;
 }
 
-#section08 .sky-comment *,
-#section08 .sky-comment *::before,
-#section08 .sky-comment *::after {
+#c_stay .sky-comment *,
+#c_stay .sky-comment *::before,
+#c_stay .sky-comment *::after {
     box-sizing:border-box;
 }
 
-#section08 .sc-row {
+#c_stay .sc-row {
     display:flex;
     flex-wrap:wrap;
     align-items:center;
@@ -359,25 +336,25 @@ f@charset "utf-8";
     color:#222;
 }
 
-#section08 .sc-row b {
+#c_stay .sc-row b {
     font-weight:400;
     color:#c0141c;
 }
 
-#section08 .sc-prices {
+#c_stay .sc-prices {
     display:inline-flex;
     align-items:center;
     gap:14px;
 }
 
-#section08 .sc-prices i {
+#c_stay .sc-prices i {
     display:inline-block;
     width:1px;
     height:14px;
     background:#777;
 }
 
-#section08 .sc-note {
+#c_stay .sc-note {
     margin:4px 0 0;
     padding:0;
     font-size:15px;
@@ -387,22 +364,22 @@ f@charset "utf-8";
 }
 
 @media (max-width:600px) {
-    #section08 .sky-comment {
+    #c_stay .sky-comment {
         margin-top:8px;
         padding:14px 18px;
         border-radius:12px;
     }
 
-    #section08 .sc-row {
+    #c_stay .sc-row {
         gap:2px 14px;
         font-size:16px;
     }
 
-    #section08 .sc-prices {
+    #c_stay .sc-prices {
         gap:10px;
     }
 
-    #section08 .sc-note {
+    #c_stay .sc-note {
         font-size:13px;
     }
 }
@@ -656,3 +633,114 @@ height:45px;
 #ft_fix02 strong { font-size:34px; font-weight:800; letter-spacing:-1px; }
 #ft_fix02 span { font-size:22px; font-weight:500; }
 #ft_fix02 em { margin-left:14px; padding:7px 22px; border:2px solid #fff; border-radius:30px; font-size:17px; font-style:normal; font-weight:700; }
+/* 초이스 개선판 12차 — '후기 확인하기' 아래는 기존 초이스(kgrc.co.kr) 메인 배치와 색(theme/choice2023 customer.css와 실사이트 요금 그림을 글자로 옮김) */
+.c_sec { color:#222; word-break:keep-all; }
+.c_sec mark { padding:0 2px; background:linear-gradient(transparent 55%, #aae6e6 55%, #aae6e6 92%, transparent 92%); color:inherit; }
+.c_sec .c_lead { margin-bottom:56px; font-size:36px; font-weight:300; letter-spacing:-1.5px; }
+.c_sec .c_lead mark { font-weight:700; }
+.c_sec .c_head { margin-bottom:56px; font-size:62px; font-weight:900; letter-spacing:-3px; line-height:1.2; }
+.c_sec .c_head em { font-style:normal; color:#ea3c36; }
+.c_sec .c_sub { margin-bottom:16px; font-size:24px; font-weight:700; letter-spacing:-1px; }
+.c_sec .c_desc { margin-bottom:90px; color:#555; font-size:18px; line-height:1.65; }
+
+#c_benefit { padding:200px 0 150px; text-align:center; }
+#c_benefit h2 { margin-bottom:48px; font-size:52px; font-weight:300; letter-spacing:-2.5px; }
+#c_benefit h2 strong { font-weight:900; }
+#c_benefit li { font-size:27px; font-weight:300; line-height:1.9; letter-spacing:-1px; }
+#c_benefit li b { font-weight:700; }
+
+/* 장비·의류·안전장비: 화면 절반은 글자와 요금 카드, 나머지 절반은 사진 */
+.c_info { display:flex; overflow:hidden; }
+.c_info .c_text { width:50%; padding:110px 20px 90px; background:#0c1a25; text-align:center; }
+.c_info .c_photo { position:relative; width:50%; height:800px; margin:0; overflow:hidden; }
+.c_info .c_photo .swiper-wrapper { height:100%; padding:0; margin:0; list-style:none; }
+.c_info .c_photo img { display:block; width:100%; height:800px; object-fit:cover; }
+.c_inner { max-width:630px; margin:0 auto; }
+.c_kicker { margin-bottom:16px; color:#fff; font-size:23px; font-weight:700; letter-spacing:-1px; }
+.c_title { display:flex; align-items:center; justify-content:center; gap:24px; margin-bottom:44px; color:#2ad2f6; font-size:86px; font-weight:900; letter-spacing:-3px; line-height:1; }
+.c_season { display:flex; flex-direction:column; align-items:center; font-family:Arial, Helvetica, sans-serif; font-size:58px; font-style:italic; font-weight:700; letter-spacing:-2px; line-height:.92; }
+.c_season small { font-size:40px; letter-spacing:-1.5px; }
+.c_card { overflow:hidden; border-radius:10px; background:#fff; }
+.c_prices { display:flex; padding:34px 16px 24px; }
+.c_prices li { flex:1; }
+.c_pill { display:inline-block; min-width:210px; padding:7px 18px; border-radius:22px; background:#0f3888; color:#fff; font-size:20px; font-weight:500; }
+.c_prices strong { display:block; margin-top:24px; color:#e0003c; font-size:54px; font-weight:900; letter-spacing:-2px; line-height:1; }
+.c_prices strong small { margin-left:2px; color:#222; font-size:.92em; }
+.c_same { display:flex; align-items:center; justify-content:center; gap:16px; margin:0 34px; padding:16px 0 18px; border-top:1px dotted #9aa3ab; color:#444; font-size:15px; }
+.c_cta { display:block; padding:24px 0 26px; background:#d8247e; color:#fff; }
+.c_cta strong { display:block; margin-bottom:6px; font-size:42px; font-weight:900; letter-spacing:-1.5px; }
+.c_cta span { display:inline-flex; align-items:center; font-size:23px; font-weight:700; letter-spacing:-.5px; }
+.c_arrow { position:relative; display:inline-block; width:58px; height:3px; margin-left:18px; background:currentColor; }
+.c_arrow::after { content:""; position:absolute; right:0; bottom:0; width:16px; height:3px; background:currentColor; transform:rotate(32deg); transform-origin:right bottom; }
+#c_wear .c_text { background:#fff; }
+#c_wear .c_kicker { color:#222; }
+#c_wear .c_title { color:#0d5c92; }
+#c_wear .c_card { background:#142b3a; }
+#c_wear .c_pill { background:#5cc2e0; }
+#c_wear .c_prices strong, #c_wear .c_prices strong small { color:#fff; }
+#c_wear .c_same { border:0; padding-top:4px; color:#fff; font-size:22px; font-weight:500; }
+#c_wear .c_badge { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:84px; height:84px; border-radius:50%; background:#ff7ab8; color:#fff; font-size:13px; line-height:1.15; }
+#c_wear .c_badge b { font-size:24px; font-weight:900; }
+#c_wear .c_cta { background:#3280b6; }
+#c_wear .c_cta span { font-size:26px; }
+#c_safe .c_title { color:#0ebce0; font-size:78px; }
+#c_safe .c_prices4 .c_pill { min-width:0; width:120px; padding:6px 0; font-size:17px; }
+#c_safe .c_prices4 strong { font-size:30px; letter-spacing:-1.2px; }
+.c_notes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px 18px; margin:0 34px; padding:16px 0 24px; border-top:1px dotted #9aa3ab; color:#444; font-size:15px; text-align:left; }
+.c_notes li::before { content:"·"; margin-right:6px; font-weight:900; }
+.c_tip { display:flex; align-items:center; gap:20px; padding:24px 28px; background:#d8247e; color:#fff; font-size:14.5px; line-height:1.65; text-align:left; }
+.c_q { display:grid; flex:0 0 58px; place-items:center; height:58px; border-radius:50%; background:#fff; color:#d8247e; font-size:36px; font-weight:900; }
+
+/* 강습 */
+#c_lesson { padding:150px 0 100px; background:#e7f3f6; text-align:center; }
+.c_phone { position:relative; width:600px; margin:0 auto 60px; }
+.c_phone img { display:block; width:100%; height:auto; }
+.c_bubble { position:absolute; z-index:2; padding:16px 36px; border:5px solid #1b2366; border-radius:50px; background:#fff; color:#111; font-size:31px; font-weight:900; letter-spacing:-1.5px; white-space:nowrap; }
+.c_bubble::before, .c_bubble::after { content:""; position:absolute; border-style:solid; border-color:transparent; }
+.c_bubble::before { bottom:-30px; border-width:30px 18px 0; border-top-color:#1b2366; }
+.c_bubble::after { bottom:-20px; border-width:22px 12px 0; border-top-color:#fff; }
+.c_bubble1::before, .c_bubble3::before { right:56px; }
+.c_bubble1::after, .c_bubble3::after { right:62px; }
+.c_bubble2::before { left:56px; }
+.c_bubble2::after { left:62px; }
+.c_bubble1 { top:85px; left:-200px; }
+.c_bubble2 { top:145px; left:450px; }
+.c_bubble3 { top:375px; left:-90px; }
+.c_lesson_btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:800px; height:96px; border-radius:48px; background:#2ac0ba; color:#fff; font-size:31px; font-weight:700; letter-spacing:-1px; box-shadow:6px 8px 0 rgba(12,26,37,.18); }
+.c_lesson_btn b { color:#0c1a25; }
+.c_lesson_btn::after { content:"›"; margin-left:24px; font-size:52px; font-weight:400; line-height:0; }
+
+/* 숙박 */
+#c_stay { padding:150px 0 100px; background:#fff; text-align:center; }
+#c_stay .c_wrap { width:1200px; margin:0 auto; }
+#c_stay .c_desc b { color:#e0003c; }
+#c_stay .c_desc small { display:block; margin-top:4px; color:#888; font-size:13px; }
+
+/* 리프트권 */
+#c_lift { padding:150px 0 100px; background:#e7f3f6; text-align:center; }
+#c_lift .c_tickets { width:840px; margin:0 auto 60px; }
+#c_lift .c_tickets img { display:block; width:100%; height:auto; }
+#c_lift .c_sub { margin-bottom:56px; font-size:30px; }
+#c_lift .c_label { position:relative; width:max-content; margin:0 auto 30px; padding:10px 34px; border-radius:30px; background:#563ec8; color:#fff; font-size:24px; font-weight:700; letter-spacing:-.5px; }
+#c_lift .c_label::after { content:""; position:absolute; left:50%; bottom:-9px; margin-left:-9px; border:9px solid transparent; border-bottom:0; border-top-color:#563ec8; }
+
+/* 이용하기 A to Z */
+#c_guide { padding:200px 0 100px; background:#fff; text-align:center; }
+.c_guide_title { margin-bottom:120px; font-size:58px; font-weight:300; letter-spacing:-2.5px; }
+.c_guide_title mark { font-weight:900; }
+#c_guide ul { display:inline-flex; border:1px solid #dcdcdc; text-align:left; }
+#c_guide li { position:relative; width:399px; height:660px; padding:80px 35px 0; }
+#c_guide li + li { border-left:1px solid #dcdcdc; }
+#c_guide h3 { margin-bottom:10px; font-size:25px; font-weight:700; }
+#c_guide .desc { color:#333; font-size:15px; line-height:1.6; letter-spacing:-.4px; }
+#c_guide .desc span { color:#0574ab; }
+#c_guide .desc strong { color:#182350; font-size:14px; }
+#c_guide img { position:absolute; right:0; bottom:0; width:360px; height:300px; object-fit:cover; }
+.c_btns { position:absolute; left:50%; bottom:350px; display:flex; justify-content:center; gap:10px; width:340px; margin-left:-170px; }
+.c_btn { display:inline-flex; align-items:center; height:35px; padding:0 16px; border-radius:18px; color:#fff; font-size:15px; font-weight:700; white-space:nowrap; }
+.c_btn::after { content:"›"; margin-left:8px; font-size:20px; line-height:0; }
+.c_btn_teal { background:#03abb1; }
+.c_btn_green { background:#27a527; }
+.c_btn_orange { background:#fd7b51; }
+.c_btn_blue { background:#0387b1; }
+.c_sec a.c_cta, .c_sec a.c_btn, .c_sec a.c_lesson_btn { color:#fff; }
