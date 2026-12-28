@@ -55,6 +55,10 @@ em { font-style:inherit; }
 #typing { display:inline-block; white-space:nowrap; }
 #typing::after { content:""; display:inline-block; width:.42em; height:.1em; margin-left:6px; vertical-align:-.02em; background:currentColor; transform:skewX(-14deg); animation:hero-caret 1s steps(1) infinite; }
 @keyframes hero-caret { 50% { opacity:0; } }
+/* 가격 아래 작은 체크 목록 */
+.hero_checks { display:grid; gap:6px; margin-top:18px; }
+.hero_checks li { display:flex; align-items:center; gap:10px; color:#fff; font-size:clamp(16px, 1.4vw, 21px); font-weight:900; text-shadow:-1.5px -1.5px 0 #06111f, 1.5px -1.5px 0 #06111f, -1.5px 1.5px 0 #06111f, 1.5px 1.5px 0 #06111f, 0 0 8px rgba(6,17,31,.6); }
+.hero_checks i { display:grid; place-items:center; width:1.2em; height:1.2em; border-radius:4px; background:var(--lime); color:var(--navy); font-size:.8em; text-shadow:none; box-shadow:0 0 0 2px var(--navy); }
 .hero_slogan { margin-top:20px; color:#fff; font-size:clamp(22px, 2.4vw, 36px); font-style:italic; font-weight:900; letter-spacing:-.03em; text-shadow:-2px -2px 0 #06111f, 2px -2px 0 #06111f, -2px 2px 0 #06111f, 2px 2px 0 #06111f, 0 3px 0 #06111f, 0 0 12px rgba(6,17,31,.6); }
 .hero_slogan span { color:var(--pink); }
 .hero_prev, .hero_next { position:absolute; z-index:4; top:50%; width:52px; height:52px; margin-top:-26px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(0,0,0,.3); color:#fff; font-size:22px; }
