@@ -2,6 +2,31 @@
 (function () {
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	// 첫 화면 문구 세 개를 한 글자씩 입력하고 지우며 반복한다(예전 초이스 메인과 같은 속도).
+	var typing = document.getElementById('typing');
+	if (typing && !reduceMotion) {
+		var messages = typing.getAttribute('data-texts').split('|');
+		var messageIndex = 0;
+		var length = 0;
+		var deleting = false;
+		function updateTyping() {
+			var message = messages[messageIndex];
+			typing.textContent = message.slice(0, length);
+			if (!deleting && length === message.length) {
+				deleting = true;
+				window.setTimeout(updateTyping, 1400);
+				return;
+			}
+			if (deleting && length === 0) {
+				deleting = false;
+				messageIndex = (messageIndex + 1) % messages.length;
+			}
+			length += deleting ? -1 : 1;
+			window.setTimeout(updateTyping, deleting ? 30 : 100);
+		}
+		updateTyping();
+	}
+
 	// 휴대폰 메뉴 열고 닫기
 	var menuButton = document.querySelector('.hd_menu');
 	var menu = document.getElementById('gnb');

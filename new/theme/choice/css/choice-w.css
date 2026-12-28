@@ -51,9 +51,9 @@ em { font-style:inherit; }
 .hero_kicker { margin-bottom:18px; color:var(--cyan); font-size:clamp(14px, 1.3vw, 20px); font-style:italic; letter-spacing:.04em; text-shadow:0 0 16px rgba(51,225,255,.7); }
 .hero_title { font-size:clamp(34px, 4.4vw, 66px); font-style:italic; font-weight:900; line-height:1.2; letter-spacing:-.04em; text-shadow:0 4px 0 rgba(0,0,0,.4); }
 .hero_title em { display:inline-block; margin-top:6px; color:var(--lime); text-shadow:0 0 24px rgba(198,241,53,.45), 0 4px 0 rgba(0,0,0,.4); }
-.hero_points { display:grid; gap:10px; margin-top:30px; }
-.hero_points li { display:flex; align-items:center; gap:14px; font-size:clamp(17px, 1.6vw, 24px); font-weight:700; }
-.hero_points b { display:inline-grid; place-items:center; width:42px; height:30px; background:var(--lime); color:var(--ink); font-size:14px; transform:skewX(-14deg); }
+.hero_typing { min-height:1.4em; margin-top:26px; color:var(--lime); font-size:clamp(24px, 2.8vw, 40px); font-style:italic; font-weight:900; letter-spacing:-.03em; text-shadow:0 0 20px rgba(198,241,53,.45); white-space:nowrap; }
+.hero_typing span::after { content:""; display:inline-block; width:.42em; height:.12em; margin-left:6px; vertical-align:-.02em; background:currentColor; transform:skewX(-14deg); animation:hero-caret 1s steps(1) infinite; }
+@keyframes hero-caret { 50% { opacity:0; } }
 .hero_slogan { margin-top:30px; font-size:clamp(22px, 2.4vw, 36px); font-style:italic; font-weight:900; letter-spacing:-.03em; color:var(--cyan); text-shadow:0 0 18px rgba(51,225,255,.5); }
 .hero_slogan span { color:var(--pink); text-shadow:0 0 18px rgba(255,61,154,.5); }
 .hero_count { position:absolute; z-index:4; left:max(40px, calc(50% - 640px)); bottom:56px; color:rgba(255,255,255,.6); font-family:'Archivo Black', sans-serif; font-size:15px; font-style:italic; letter-spacing:.12em; }
@@ -114,11 +114,12 @@ em { font-style:inherit; }
 #c_pickup { padding:100px 24px; background:linear-gradient(120deg, #0b1f3a, #142a55 50%, #0b1f3a); text-align:center; }
 #c_pickup .h_big { margin-bottom:40px; }
 #c_pickup .h_big i { margin-right:12px; color:var(--lime); font-style:normal; }
-.pickup_steps { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:28px; margin-bottom:24px; }
+.pickup_steps { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:28px; margin-bottom:24px; }
 .pickup_steps li { position:relative; padding:24px 12px; border:2px solid rgba(51,225,255,.45); border-radius:16px; background:rgba(255,255,255,.06); box-shadow:0 0 18px rgba(51,225,255,.15); font-size:19px; font-weight:700; }
 .pickup_steps li + li::before { content:"\203A"; position:absolute; top:50%; left:-22px; color:var(--lime); font-size:34px; font-weight:900; line-height:1; transform:translateY(-55%); }
 .pickup_steps b { display:block; margin-bottom:8px; color:var(--cyan); font-size:15px; }
 .pickup_steps a { color:var(--lime); }
+.pickup_lead { margin-bottom:8px; color:var(--lime); font-size:18px; font-weight:700; }
 .pickup_note { color:rgba(255,255,255,.8); font-size:16px; }
 
 /* 6가지 이유: 사진 위, 번호와 항목, 한 줄 제목, 한 줄 설명 */
@@ -126,6 +127,26 @@ em { font-style:inherit; }
 .why_list a { display:flex; flex-direction:column; height:100%; overflow:hidden; border:1px solid rgba(255,255,255,.14); border-radius:18px; background:#0d2140; transition:transform .2s, border-color .2s, box-shadow .2s; }
 .why_list a:hover { border-color:var(--lime); box-shadow:0 0 24px rgba(198,241,53,.25); transform:translateY(-4px); }
 .why_list img { width:100%; aspect-ratio:16 / 10; object-fit:cover; object-position:center 25%; }
+/* 04 강습: SB아카데미 강사 목록 화면에서 마우스 포인터가 강사 카드를 눌러 고르는 모습 */
+.why_click { position:relative; display:block; overflow:hidden; }
+.why_click img { object-position:left top; }
+.click_target { position:absolute; left:3%; top:50%; width:41%; height:56%; border:3px solid var(--pink); border-radius:10px; opacity:0; animation:click-target 4s ease-in-out infinite; }
+.click_cursor { position:absolute; left:22%; top:72%; width:clamp(18px, 8%, 32px); height:auto; filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); animation:click-move 4s ease-in-out infinite; }
+@keyframes click-move {
+	0% { left:82%; top:88%; }
+	40%, 100% { left:22%; top:72%; }
+	46% { transform:scale(.8); }
+	52% { transform:scale(1); }
+}
+@keyframes click-target {
+	0%, 44% { opacity:0; box-shadow:none; }
+	50%, 90% { opacity:1; box-shadow:0 0 0 6px rgba(255,61,154,.25); }
+	100% { opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.click_cursor { animation:none; }
+	.click_target { animation:none; opacity:1; }
+}
 .why_body { padding:22px 24px 26px; }
 .why_no { display:flex; align-items:center; gap:10px; color:var(--cyan); font-size:15px; font-weight:700; }
 .why_no b { color:var(--lime); font-size:22px; font-style:italic; }
@@ -322,8 +343,7 @@ em { font-style:inherit; }
 	#hero { height:auto; aspect-ratio:8 / 13; max-height:calc(100vh - var(--hd)); min-height:560px; }
 	.hero-swiper::after { background:linear-gradient(0deg, rgba(6,17,31,.95) 0%, rgba(6,17,31,.65) 45%, rgba(6,17,31,0) 75%); }
 	.hero_copy { left:20px; right:20px; bottom:70px; }
-	.hero_points { gap:6px; margin-top:18px; }
-	.hero_points b { width:34px; height:24px; font-size:12px; }
+	.hero_typing { margin-top:16px; font-size:clamp(20px, 6.2vw, 26px); }
 	.hero_slogan { margin-top:16px; }
 	.hero_count { left:20px; bottom:24px; font-size:12px; }
 	.hero_count .swiper-pagination-current { font-size:22px; }
@@ -353,6 +373,8 @@ em { font-style:inherit; }
 	.allin_note { font-size:16px; }
 	#c_pickup { padding:72px 16px; }
 	.pickup_steps { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+	.pickup_steps li:last-child { grid-column:1 / -1; }
+	.pickup_lead { font-size:15px; }
 	.pickup_steps li { padding:18px 8px; font-size:16px; }
 	.pickup_steps li + li::before { display:none; }
 	.pickup_note { font-size:14px; }
