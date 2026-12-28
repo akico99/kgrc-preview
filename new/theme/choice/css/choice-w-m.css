@@ -279,8 +279,9 @@ em { font-style:inherit; }
 
 body { padding-bottom:64px; }
 .sec { padding:76px 16px; }
-/* 100vh는 스크롤할 때 주소창이 접히면 커져서 첫 화면 사진이 커진다. 주소창이 보일 때 높이(100svh)로 고정하고, svh를 모르는 옛 브라우저만 100vh를 쓴다. */
-#hero { height:auto; aspect-ratio:8 / 13; max-height:calc(100vh - var(--hd)); max-height:calc(100svh - var(--hd)); min-height:560px; }
+/* 첫 화면은 폭을 꽉 채우고, 높이는 폭의 13/8배와 화면 높이 중 작은 값. aspect-ratio에 max-height를 걸면 폭이 줄어 오른쪽이 빈다.
+   100vh는 스크롤할 때 주소창이 접히면 커져서 사진이 커지므로 주소창이 보일 때 높이(100svh)를 쓰고, svh를 모르는 옛 브라우저만 100vh를 쓴다. */
+#hero { width:100%; height:max(560px, min(162.5vw, calc(100vh - var(--hd)))); height:max(560px, min(162.5vw, calc(100svh - var(--hd)))); }
 .hero-swiper::after { background:linear-gradient(0deg, rgba(6,17,31,.95) 0%, rgba(6,17,31,.65) 45%, rgba(6,17,31,0) 75%); }
 .hero_copy { left:20px; right:20px; bottom:70px; }
 .hero_typing { margin-top:16px; font-size:clamp(20px, 6.2vw, 26px); }
