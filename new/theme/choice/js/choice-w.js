@@ -110,9 +110,8 @@
 			}
 			var slider = new Swiper(box, {
 				loop: true,
-				slidesPerView: isWear ? 1.6 : 1,
-				spaceBetween: isWear ? 8 : 0,
-				breakpoints: isWear ? { 600: { slidesPerView: 2, spaceBetween: 10 } } : {},
+				// 의류 사진은 휴대폰(768px 이하)에서 1장씩, PC에서 2장씩 보인다.
+				breakpoints: isWear ? { 769: { slidesPerView: 2, spaceBetween: 10 } } : {},
 				lazyPreloadPrevNext: 2,
 				speed: reduceMotion ? 0 : 600,
 				autoplay: reduceMotion ? false : { delay: 3500, disableOnInteraction: false },

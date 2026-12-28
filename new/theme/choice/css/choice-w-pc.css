@@ -92,20 +92,22 @@ em { font-style:inherit; }
 	html { scroll-behavior:auto; }
 }
 
-/* 올인원: 흰 바탕, 라임색 형광펜 밑줄, 남색 합계 카드 */
+/* 올인원: 흰 바탕, 왼쪽 남색 칸에 합계, 오른쪽에 품목별 요금 */
 #c_allin { padding:110px 24px; background:#fff; color:var(--ink); text-align:center; }
 #c_allin .h_big { margin-bottom:44px; text-shadow:none; }
 .allin_mark { padding:0 .12em; background:linear-gradient(transparent 56%, var(--lime) 56%, var(--lime) 92%, transparent 92%); text-shadow:none !important; }
-.allin_sum { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; }
-.allin_sum p { display:flex; flex-direction:column; justify-content:center; min-width:160px; padding:18px 22px; border:2px solid #dfe4ec; border-radius:16px; background:#f5f7fa; }
-.allin_sum span { color:#5b6474; font-size:16px; font-weight:700; }
-.allin_sum b { font-size:32px; font-style:italic; font-weight:900; }
-.allin_sum i { color:var(--pink); font-size:38px; font-style:normal; font-weight:900; }
-.allin_sum .allin_total { min-width:230px; border-color:var(--navy); background:var(--navy); box-shadow:0 0 0 4px var(--lime), 0 18px 40px rgba(6,17,31,.3); }
-.allin_sum .allin_total span { color:rgba(255,255,255,.8); }
-.allin_sum .allin_total b { color:var(--lime); font-size:50px; text-shadow:0 0 22px rgba(198,241,53,.45); }
-.allin_sum .allin_total small { font-size:.45em; }
-.allin_note { margin-top:30px; color:#333; font-size:19px; font-weight:700; }
+.allin_card { display:grid; grid-template-columns:1fr 1.15fr; max-width:860px; margin:0 auto; overflow:hidden; border-radius:22px; background:#fff; box-shadow:0 0 0 3px var(--lime), 0 24px 50px rgba(6,17,31,.16); }
+.allin_price { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 24px; background:var(--navy); color:#fff; }
+.allin_label { color:rgba(255,255,255,.8); font-size:17px; font-weight:700; }
+.allin_won { margin-top:8px; color:var(--lime); font-size:24px; font-weight:900; }
+.allin_won b { margin-right:4px; font-size:68px; font-style:italic; line-height:1; letter-spacing:-.02em; text-shadow:0 0 24px rgba(198,241,53,.4); }
+.allin_sub { margin-top:14px; padding:5px 16px; border:1px solid rgba(255,255,255,.35); border-radius:30px; font-size:15px; font-weight:700; }
+.allin_items { display:flex; flex-direction:column; justify-content:center; padding:18px 36px; text-align:left; }
+.allin_items li { display:flex; align-items:baseline; gap:10px; padding:18px 0; border-bottom:1px dashed #d5dbe4; }
+.allin_items li:last-child { border-bottom:0; }
+.allin_items span { font-size:20px; font-weight:900; }
+.allin_items em { color:#6b7482; font-size:14px; }
+.allin_items b { margin-left:auto; font-size:21px; font-weight:900; white-space:nowrap; }
 
 /* 무료 픽업 */
 #c_pickup { padding:100px 24px; background:linear-gradient(120deg, #0b1f3a, #142a55 50%, #0b1f3a); text-align:center; }
