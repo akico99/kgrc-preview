@@ -180,10 +180,14 @@ f@charset "utf-8";
 
 /* 메인 상담 통계, 후기, 매장 영상 */
 .sky-home-panel { background-color:#0c1a25; color:#fff; }
-#sky_stats .ss_list li { border:1px solid rgba(42,210,246,.16); background:#142b3a; }
-#sky_stats .ss_label { font-weight:300; color:rgba(255,255,255,.75); }
-#sky_stats .ss_value { font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
-#sky_stats .ss_value span { font-weight:500; letter-spacing:0; color:#2ad2f6; }
+/* 네이버 리뷰 숫자: 초이스 26/27 화보의 콘크리트 회색 벽, 검정 기울임 글자, 라임색 붓 자국 */
+#sky_stats { background-color:#ecebe7; color:#111; }
+#sky_stats .ss_list li { position:relative; text-align:center; }
+#sky_stats .ss_list li + li::before { content:""; position:absolute; top:10%; bottom:10%; left:0; width:2px; background:#111; transform:skewX(-14deg); }
+#sky_stats .ss_label { font-weight:700; color:#555; }
+#sky_stats .ss_value { font-style:italic; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
+#sky_stats .ss_value strong { display:inline-block; padding:0 .1em; background:linear-gradient(transparent 58%, #c6f135 58%, #c6f135 90%, transparent 90%); }
+#sky_stats .ss_value span { font-style:normal; font-weight:700; letter-spacing:0; }
 #sky_diff .sd_title span { font-weight:300; line-height:1.3; }
 #sky_diff .sd_title strong { font-weight:900; line-height:1; }
 #sky_diff .sd_title em { font-style:normal; color:#2ad2f6; }
@@ -202,12 +206,12 @@ f@charset "utf-8";
 #sky_video .sv_ytlink { display:none; position:absolute; bottom:16px; padding:8px 16px; border-radius:30px; background:rgba(0,0,0,.75); color:#fff; font-size:14px; white-space:nowrap; }
 #sky_video.is-error .sv_ytlink { display:block; }
 
-#sky_stats { padding:110px 24px 30px; }
-#sky_stats .ss_list { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; max-width:1200px; }
-#sky_stats .ss_list li { padding:46px 20px 44px; border-radius:28px; }
+#sky_stats { padding:96px 24px 64px; }
+#sky_stats .ss_list { grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:1100px; }
+#sky_stats .ss_list li { padding:8px 20px; }
 #sky_stats .ss_label { font-size:20px; }
-#sky_stats .ss_value { margin-top:16px; font-size:76px; letter-spacing:-2px; }
-#sky_stats .ss_value span { margin-left:4px; font-size:30px; }
+#sky_stats .ss_value { margin-top:16px; font-size:96px; letter-spacing:-3px; }
+#sky_stats .ss_value span { margin-left:6px; font-size:28px; }
 /* 배경 사진은 첫 배너 사진을 받은 뒤(html.banner-ready) 받는다. */
 #sky_diff { padding:160px 24px 150px; background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 28%, rgba(12,26,37,.8) 72%, #0c1a25 100%); background-position:center; background-size:cover; }
 .banner-ready #sky_diff { background-image:linear-gradient(180deg, #0c1a25 0%, rgba(12,26,37,.8) 28%, rgba(12,26,37,.8) 72%, #0c1a25 100%), url("../img/main/diff_bg.jpg"); }
@@ -582,7 +586,7 @@ height:45px;
 /* 초이스 개선판 8차 — 스카이 사이트에서 글자 이미지였던 부분(전화번호, 제목, 요금표)을 글자로 바꾼 스타일 */
 #hd_tel a { display:inline-flex; align-items:center; gap:10px; color:#fff; font-size:28px; font-weight:700; letter-spacing:-.5px; }
 #hd_tel a .fa { display:inline-grid; place-items:center; width:30px; height:30px; border:2px solid #fff; border-radius:50%; font-size:17px; }
-#sky_stats .ss_source { max-width:1200px; margin:22px auto 0; color:rgba(255,255,255,.6); font-size:15px; text-align:center; }
+#sky_stats .ss_source { max-width:1100px; margin:40px auto 0; color:#777; font-size:15px; text-align:center; }
 #section04 h2.service_tit { display:flex; flex-direction:column; align-items:center; gap:22px; }
 #section04 h2.service_tit strong { color:#ff4b00; font-size:150px; font-weight:800; line-height:1; letter-spacing:-6px; }
 #section04 h2.service_tit strong small { margin-left:6px; font-size:72px; letter-spacing:0; }
