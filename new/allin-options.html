@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>올인원 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--navy:#06111f;--lime:#c6f135;--cyan:#33e1ff;--pink:#ff3d9a;--ink:#0b1220}
+*{box-sizing:border-box}body{margin:0;background:#e9ecf1;font-family:'Noto Sans KR',sans-serif;color:var(--ink);word-break:keep-all}
+p,h2,h3,ul,figure{margin:0;padding:0}ul{list-style:none}em{font-style:inherit}img{display:block;max-width:100%}
+.en{font-family:'Archivo Black','Noto Sans KR',sans-serif;font-weight:400}
+.top{padding:28px 32px 4px;font-size:15px;color:#444}
+.opt{padding:24px 32px 40px;border-bottom:1px solid #cfd5de}.opt>h2{margin-bottom:14px;font-size:22px}
+.views{display:flex;gap:24px;align-items:flex-start}.view.pc{flex:0 0 1000px}.view.m{flex:0 0 390px}
+.vlabel{margin-bottom:6px;color:#666;font-size:13px;font-weight:700}
+.allin{padding:56px 40px;background:#fff;text-align:center;border-radius:6px}.allin.narrow{padding:44px 16px}
+.ribbon{display:inline-block;margin-bottom:16px;padding:6px 20px;background:linear-gradient(90deg,#ff3d9a,#c2187a);color:#fff;font-size:16px;font-style:italic;font-weight:900;transform:skewX(-14deg)}.ribbon span{display:inline-block;transform:skewX(14deg)}
+.h{margin-bottom:34px;font-size:44px;font-style:italic;font-weight:900;letter-spacing:-.045em;line-height:1.2}.narrow .h{font-size:28px;margin-bottom:26px}
+.h em{padding:0 .12em;background:linear-gradient(transparent 56%,var(--lime) 56%,var(--lime) 92%,transparent 92%)}
+/* A */
+.a_card{display:grid;grid-template-columns:1fr 1.15fr;max-width:860px;margin:0 auto;overflow:hidden;border-radius:22px;box-shadow:0 0 0 3px var(--lime),0 24px 50px rgba(6,17,31,.16)}
+.a_price{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;background:var(--navy);color:#fff}
+.a_label{color:rgba(255,255,255,.8);font-size:17px;font-weight:700}.a_won{margin-top:8px;color:var(--lime);font-size:24px;font-weight:900}
+.a_won b{margin-right:4px;font-size:68px;font-style:italic;line-height:1}.a_sub{margin-top:14px;padding:5px 16px;border:1px solid rgba(255,255,255,.35);border-radius:30px;font-size:15px;font-weight:700}
+.a_items{display:flex;flex-direction:column;justify-content:center;padding:18px 36px;text-align:left}
+.a_items li,.e_receipt li{display:flex;align-items:baseline;gap:10px;padding:18px 0;border-bottom:1px dashed #d5dbe4}.a_items li:last-child{border-bottom:0}
+.a_items span{font-size:20px;font-weight:900}.a_items em{color:#6b7482;font-size:14px}.a_items b{margin-left:auto;font-size:21px;white-space:nowrap}
+.narrow .a_card{grid-template-columns:1fr}.narrow .a_price{padding:26px 16px 22px}.narrow .a_won b{font-size:52px}.narrow .a_items{padding:4px 20px}
+.narrow .a_items li{padding:14px 0}.narrow .a_items span,.narrow .a_items b{font-size:17px}.narrow .a_items em{font-size:12px}
+/* B */
+.b_ticket{position:relative;display:grid;grid-template-columns:1.5fr 1fr;max-width:860px;margin:0 auto;border-radius:20px;background:var(--lime);text-align:left;box-shadow:0 20px 40px rgba(6,17,31,.18)}
+.b_ticket::before,.b_ticket::after{content:"";position:absolute;left:60%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff}.b_ticket::before{top:-17px}.b_ticket::after{bottom:-17px}
+.b_left{padding:36px 40px;border-right:3px dashed rgba(6,17,31,.35)}.b_kicker{font-size:16px;letter-spacing:.06em}
+.b_won{margin:6px 0 10px;font-size:26px;font-weight:900}.b_won b{font-size:84px;font-style:italic;line-height:1;letter-spacing:-.03em}.b_sub{font-size:15px;font-weight:700}
+.b_right{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:30px 34px;font-size:17px;font-weight:700}.b_right p{display:flex;justify-content:space-between}.b_right b{font-weight:900}
+.narrow .b_ticket{grid-template-columns:1fr}.narrow .b_ticket::before,.narrow .b_ticket::after{top:auto;bottom:auto;left:0;top:62%;margin:-17px 0 0 -17px}.narrow .b_ticket::after{left:100%}
+.narrow .b_left{padding:28px 22px 22px;border-right:0;border-bottom:3px dashed rgba(6,17,31,.35);text-align:center}.narrow .b_won b{font-size:60px}.narrow .b_sub{font-size:13px}.narrow .b_right{padding:20px 26px;font-size:15px}
+/* C */
+.c_photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:0 auto}
+.c_photos figure{overflow:hidden;border-radius:16px;background:#f3f5f8}.c_photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.c_photos figcaption{display:flex;justify-content:space-between;padding:12px 16px;font-size:17px;font-weight:900}.c_photos b{color:#d1004f}
+.c_total{display:flex;align-items:center;justify-content:center;gap:22px;max-width:900px;margin:14px auto 0;padding:20px;border-radius:16px;background:var(--navy);color:#fff}
+.c_total span{font-size:18px;font-weight:700}.c_total p{color:var(--lime);font-size:24px;font-weight:900}.c_total p b{font-size:50px;font-style:italic}.c_total em{padding:4px 14px;border:1px solid rgba(255,255,255,.4);border-radius:30px;font-size:14px}
+.narrow .c_photos{gap:6px}.narrow .c_photos figcaption{flex-direction:column;padding:8px 6px;font-size:13px}.narrow .c_photos b{font-size:14px}
+.narrow .c_total{flex-direction:column;gap:6px;padding:18px}.narrow .c_total p b{font-size:44px}
+/* D */
+.d_poster{max-width:900px;margin:0 auto;padding:44px 30px 40px;border-radius:24px;background:var(--navy);color:#fff;box-shadow:0 0 0 4px var(--lime)}
+.d_kicker{display:inline-block;padding:4px 16px;background:var(--pink);font-size:17px;font-style:italic;font-weight:900;transform:skewX(-12deg)}
+.d_won{margin:14px 0 8px;color:var(--lime);font-weight:900;line-height:1}.d_won b{font-size:120px;font-style:italic;letter-spacing:-.04em;text-shadow:0 0 30px rgba(198,241,53,.45)}.d_won span{font-size:36px}
+.d_items{font-size:20px;font-weight:700}.d_items i{margin:0 8px;color:var(--cyan);font-style:normal}.d_sub{margin-top:12px;color:rgba(255,255,255,.7);font-size:15px}
+.narrow .d_poster{padding:30px 14px}.narrow .d_won b{font-size:76px}.narrow .d_won span{font-size:24px}.narrow .d_items{font-size:15px;line-height:1.7}.narrow .d_items i{margin:0 4px}.narrow .d_sub{font-size:13px}
+/* E */
+.e_receipt{position:relative;max-width:440px;margin:0 auto;padding:30px 32px 26px;background:#fbfaf6;text-align:left;box-shadow:0 18px 40px rgba(6,17,31,.16);font-size:18px}
+.e_receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fbfaf6 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fbfaf6 0) 0 0/16px 12px}
+.e_head{padding-bottom:14px;border-bottom:2px solid var(--ink);font-size:15px;letter-spacing:.06em;text-align:center}
+.e_receipt li{padding:14px 0}.e_receipt li span{font-weight:700}.e_receipt li b{margin-left:auto;font-weight:700}
+.e_total{display:flex;align-items:baseline;margin-top:6px;padding-top:16px;border-top:2px solid var(--ink)}.e_total span{font-size:18px;font-weight:900}
+.e_total b{margin-left:auto;padding:0 .1em;font-size:40px;font-style:italic;font-weight:900;background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.e_foot{margin-top:12px;color:#666;font-size:14px;text-align:center}
+.narrow .e_receipt{padding:24px 20px 22px;font-size:16px}.narrow .e_total b{font-size:34px}
+</style></head><body>
+<p class="top">올인원 요금 시안 5가지입니다. 왼쪽은 PC, 오른쪽은 모바일 폭(390px)입니다. 마음에 드는 알파벳을 알려 주세요. 섞어서 말씀하셔도 됩니다.</p>
+<section class="opt"><h2>A. 현재 배포본 · 합계 칸 + 품목 목록</h2><div class="views"><div class="view pc"><p class="vlabel">PC</p><div class="allin"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="a_card"><div class="a_price"><p class="a_label">올인원 요금</p><p class="a_won"><b>55,000</b>원</p><p class="a_sub">주중·주말 같은 가격</p></div><ul class="a_items"><li><span>장비</span><em>스키·보드·스키에이트</em><b>20,000원</b></li><li><span>의류</span><em>고급·프리미엄</em><b>20,000원</b></li><li><span>바이저헬멧</span><b>15,000원</b></li></ul></div></div></div><div class="view m"><p class="vlabel">모바일</p><div class="allin narrow"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="a_card"><div class="a_price"><p class="a_label">올인원 요금</p><p class="a_won"><b>55,000</b>원</p><p class="a_sub">주중·주말 같은 가격</p></div><ul class="a_items"><li><span>장비</span><em>스키·보드·스키에이트</em><b>20,000원</b></li><li><span>의류</span><em>고급·프리미엄</em><b>20,000원</b></li><li><span>바이저헬멧</span><b>15,000원</b></li></ul></div></div></div></div></section>
+<section class="opt"><h2>B. 티켓 · 입장권처럼 한 장</h2><div class="views"><div class="view pc"><p class="vlabel">PC</p><div class="allin"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="b_ticket"><div class="b_left"><p class="b_kicker en">ALL-IN-ONE PASS</p><p class="b_won"><b>55,000</b>원</p><p class="b_sub">장비 + 의류 + 바이저헬멧 · 주중·주말 같은 가격</p></div><div class="b_right"><p>장비 <b>20,000</b></p><p>의류 <b>20,000</b></p><p>바이저헬멧 <b>15,000</b></p></div></div></div></div><div class="view m"><p class="vlabel">모바일</p><div class="allin narrow"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="b_ticket"><div class="b_left"><p class="b_kicker en">ALL-IN-ONE PASS</p><p class="b_won"><b>55,000</b>원</p><p class="b_sub">장비 + 의류 + 바이저헬멧 · 주중·주말 같은 가격</p></div><div class="b_right"><p>장비 <b>20,000</b></p><p>의류 <b>20,000</b></p><p>바이저헬멧 <b>15,000</b></p></div></div></div></div></div></section>
+<section class="opt"><h2>C. 사진 3장 + 합계 띠</h2><div class="views"><div class="view pc"><p class="vlabel">PC</p><div class="allin"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="c_photos"><figure><img src="theme/choice/img/main/c_ski/1.jpg" alt=""><figcaption>장비<b>20,000원</b></figcaption></figure><figure><img src="theme/choice/img/main/why/wear.jpg" alt=""><figcaption>의류<b>20,000원</b></figcaption></figure><figure><img src="theme/choice/img/main/c_safe/1.jpg" alt=""><figcaption>바이저헬멧<b>15,000원</b></figcaption></figure></div><div class="c_total"><span>세 가지 모두 올인원</span><p><b>55,000</b>원</p><em>주중·주말 같은 가격</em></div></div></div><div class="view m"><p class="vlabel">모바일</p><div class="allin narrow"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="c_photos"><figure><img src="theme/choice/img/main/c_ski/1.jpg" alt=""><figcaption>장비<b>20,000원</b></figcaption></figure><figure><img src="theme/choice/img/main/why/wear.jpg" alt=""><figcaption>의류<b>20,000원</b></figcaption></figure><figure><img src="theme/choice/img/main/c_safe/1.jpg" alt=""><figcaption>바이저헬멧<b>15,000원</b></figcaption></figure></div><div class="c_total"><span>세 가지 모두 올인원</span><p><b>55,000</b>원</p><em>주중·주말 같은 가격</em></div></div></div></div></section>
+<section class="opt"><h2>D. 포스터 · 큰 숫자 한 줄</h2><div class="views"><div class="view pc"><p class="vlabel">PC</p><div class="allin"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="d_poster"><p class="d_kicker">몸만 오세요</p><p class="d_won"><b>55,000</b><span>원</span></p><p class="d_items">장비 20,000 <i>+</i> 의류 20,000 <i>+</i> 바이저헬멧 15,000</p><p class="d_sub">주중·주말 같은 가격 · 추가요금 없음</p></div></div></div><div class="view m"><p class="vlabel">모바일</p><div class="allin narrow"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="d_poster"><p class="d_kicker">몸만 오세요</p><p class="d_won"><b>55,000</b><span>원</span></p><p class="d_items">장비 20,000 <i>+</i> 의류 20,000 <i>+</i> 바이저헬멧 15,000</p><p class="d_sub">주중·주말 같은 가격 · 추가요금 없음</p></div></div></div></div></section>
+<section class="opt"><h2>E. 영수증</h2><div class="views"><div class="view pc"><p class="vlabel">PC</p><div class="allin"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="e_receipt"><p class="e_head en">CHOICE SKI · ALL-IN-ONE</p><ul><li><span>장비</span><b>20,000원</b></li><li><span>의류</span><b>20,000원</b></li><li><span>바이저헬멧</span><b>15,000원</b></li></ul><p class="e_total"><span>합계</span><b>55,000원</b></p><p class="e_foot">주중·주말 같은 가격</p></div></div></div><div class="view m"><p class="vlabel">모바일</p><div class="allin narrow"><p class="ribbon"><span>준비물 걱정 끝</span></p><h3 class="h">장비 + 의류 + 바이저헬멧 <em>올인원</em></h3><div class="e_receipt"><p class="e_head en">CHOICE SKI · ALL-IN-ONE</p><ul><li><span>장비</span><b>20,000원</b></li><li><span>의류</span><b>20,000원</b></li><li><span>바이저헬멧</span><b>15,000원</b></li></ul><p class="e_total"><span>합계</span><b>55,000원</b></p><p class="e_foot">주중·주말 같은 가격</p></div></div></div></div></section>
+</body></html>
