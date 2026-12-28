@@ -109,7 +109,7 @@ em { font-style:inherit; }
 .ticket_main::after { right:-17px; }
 .ticket_kicker { font-size:15px; letter-spacing:.06em; }
 .ticket_won { margin:6px 0 8px; font-size:22px; font-weight:900; }
-.ticket_won b { margin-right:2px; font-size:60px; font-style:italic; line-height:1; letter-spacing:-.03em; }
+.ticket_won b { margin-right:2px; padding:0 .08em; font-size:60px; font-style:italic; line-height:1; letter-spacing:-.03em; background:linear-gradient(transparent 58%, #ff3d9a 58%, #c2187a 94%, transparent 94%); }
 .ticket_sub { font-size:13px; font-weight:700; }
 .ticket_items { display:grid; gap:10px; padding:20px 26px 22px; text-align:left; }
 .ticket_items li { display:flex; align-items:baseline; gap:6px; font-size:16px; font-weight:900; }
@@ -289,10 +289,13 @@ body { padding-bottom:64px; }
    100vh는 스크롤할 때 주소창이 접히면 커져서 사진이 커지므로 주소창이 보일 때 높이(100svh)를 쓰고, svh를 모르는 옛 브라우저만 100vh를 쓴다. */
 #hero { width:100%; height:max(560px, min(162.5vw, calc(100vh - var(--hd)))); height:max(560px, min(162.5vw, calc(100svh - var(--hd)))); }
 .hero_copy { left:20px; right:20px; bottom:70px; }
-#typing { display:block; min-height:2.4em; white-space:normal; }
+#typing { display:block; min-height:2.3em; white-space:normal; }
+.hero_title { line-height:1.15; }
+/* 타이핑 줄(#typing)이 블록이라 <br>을 빼고, 가격 줄을 바로 아래에 붙인다. */
+.hero_title em { display:block; width:fit-content; margin-top:4px; }
 .hero_checks { gap:4px; margin-top:12px; }
 .hero_checks li { gap:8px; font-size:clamp(14px, 4.1vw, 17px); text-shadow:-1px -1px 0 #06111f, 1px -1px 0 #06111f, -1px 1px 0 #06111f, 1px 1px 0 #06111f; }
-.hero_kicker { font-size:clamp(11px, 3.7vw, 15px); white-space:nowrap; }
+.hero_kicker { margin-bottom:4px; font-size:clamp(11px, 3.7vw, 15px); white-space:nowrap; }
 .hero_title { text-shadow:-1.5px -1.5px 0 #06111f, 1.5px -1.5px 0 #06111f, -1.5px 1.5px 0 #06111f, 1.5px 1.5px 0 #06111f, 0 0 8px rgba(6,17,31,.6); }
 .hero_slogan { margin-top:14px; font-size:clamp(18px, 5.4vw, 24px); text-shadow:-1.5px -1.5px 0 #06111f, 1.5px -1.5px 0 #06111f, -1.5px 1.5px 0 #06111f, 1.5px 1.5px 0 #06111f, 0 0 8px rgba(6,17,31,.6); }
 .hero_prev, .hero_next { display:none; }
