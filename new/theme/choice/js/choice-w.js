@@ -94,13 +94,7 @@
 			fadeEffect: { crossFade: true },
 			speed: reduceMotion ? 0 : 1200,
 			autoplay: reduceMotion ? false : { delay: 3500, disableOnInteraction: false },
-			navigation: { prevEl: '.hero_prev', nextEl: '.hero_next' },
-			pagination: {
-				el: '.hero_count',
-				type: 'fraction',
-				formatFractionCurrent: function (number) { return String(number).padStart(2, '0'); },
-				formatFractionTotal: function (number) { return String(number).padStart(2, '0'); }
-			}
+			navigation: { prevEl: '.hero_prev', nextEl: '.hero_next' }
 		});
 
 		photoBoxes.forEach(function (box) {
