@@ -1,5 +1,5 @@
 @charset "utf-8";
-/* 초이스 개선판 15차: W스키샵처럼 밤 슬로프 남색 바탕, 형광 빛줄기, 기울인 굵은 제목과 리본 라벨. 초이스 색은 라임, 하늘색, 분홍 */
+/* PC 화면(index.html) 전용. 휴대폰 화면은 choice-w-m.css. 초이스 개선판 15차: W스키샵처럼 밤 슬로프 남색 바탕, 형광 빛줄기, 기울인 굵은 제목과 리본 라벨. 초이스 색은 라임, 하늘색, 분홍 */
 :root {
 	--navy:#06111f;
 	--navy2:#0b1f3a;
@@ -305,7 +305,6 @@ em { font-style:inherit; }
 #side_quick .q_talk { --c:#fee500; }
 #side_quick .q_review { --c:#03c75a; }
 #side_quick .q_map { --c:var(--pink); }
-#m_bar { display:none; }
 
 /* 태블릿 */
 @media (max-width: 1280px) {
@@ -315,7 +314,7 @@ em { font-style:inherit; }
 	#side_quick { display:none; }
 }
 
-/* 휴대폰과 좁은 화면 */
+/* 좁은 PC 화면(1024px 이하) */
 @media (max-width: 1024px) {
 	:root { --hd:64px; }
 	.hd_inner { padding:0 16px; }
@@ -332,66 +331,4 @@ em { font-style:inherit; }
 	.why_list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 	.lift_list { grid-template-columns:1fr; max-width:460px; margin:0 auto; }
 	.stay_list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 768px) {
-	body { padding-bottom:64px; }
-	.sec { padding:76px 16px; }
-	#hero { height:auto; aspect-ratio:8 / 13; max-height:calc(100vh - var(--hd)); min-height:560px; }
-	.hero-swiper::after { background:linear-gradient(0deg, rgba(6,17,31,.95) 0%, rgba(6,17,31,.65) 45%, rgba(6,17,31,0) 75%); }
-	.hero_copy { left:20px; right:20px; bottom:70px; }
-	.hero_typing { margin-top:16px; font-size:clamp(20px, 6.2vw, 26px); }
-	.hero_slogan { margin-top:16px; }
-	.hero_prev, .hero_next { display:none; }
-	.h_big { margin-bottom:36px; }
-	.ribbon { padding:5px 14px; }
-	.why_list { grid-template-columns:1fr; gap:12px; }
-	.why_list a { display:grid; grid-template-columns:116px 1fr; }
-	.why_list img { height:100%; aspect-ratio:auto; min-height:116px; }
-	.why_body { padding:14px 16px; }
-	.why_no { font-size:13px; }
-	.why_no b { font-size:17px; }
-	.why_title { margin-top:4px; font-size:18px; }
-	.why_desc { margin-top:4px; font-size:14px; }
-	.promise { flex-wrap:wrap; padding:14px 18px; text-align:center; }
-	.ptable { font-size:15px; }
-	.ptable td strong { font-size:21px; }
-	#c_allin { padding:72px 16px; }
-	.allin_sum { gap:6px; }
-	.allin_sum p { min-width:0; flex:1 1 0; padding:12px 4px; }
-	.allin_sum span { font-size:13px; }
-	.allin_sum i { flex:0 0 auto; font-size:20px; }
-	.allin_sum b { font-size:19px; }
-	.allin_sum i:last-of-type { flex-basis:100%; font-size:26px; line-height:1; }
-	.allin_sum .allin_total { flex-basis:100%; }
-	.allin_sum .allin_total b { font-size:40px; }
-	.allin_note { font-size:16px; }
-	#c_pickup { padding:72px 16px; }
-	.pickup_steps { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
-	.pickup_steps li:last-child { grid-column:1 / -1; }
-	.pickup_lead { font-size:15px; }
-	.pickup_steps li { padding:18px 8px; font-size:16px; }
-	.pickup_steps li + li::before { display:none; }
-	.pickup_note { font-size:14px; }
-	.lesson_card { padding:30px 20px; }
-	.step_list { grid-template-columns:1fr; }
-	.step_list li { display:grid; grid-template-columns:64px 1fr; column-gap:14px; align-items:center; padding:18px; text-align:left; }
-	.step_no { display:none; }
-	.step_icon { grid-row:span 3; width:64px; height:64px; margin:0; font-size:32px; }
-	.step_list p { margin:4px 0 10px; }
-	.step_list a { grid-column:2; width:auto; text-align:center; }
-	.calc { padding:22px 16px; }
-	.calc_row { grid-template-columns:1fr; gap:8px; }
-	.calc_total b { font-size:32px; }
-	.stay_list { grid-template-columns:1fr; }
-	.stay_lead { margin-top:-18px; font-size:16px; }
-	.visit_card { padding:24px; }
-	.visit_tel { font-size:32px; }
-	#m_bar { position:fixed; left:0; right:0; bottom:0; z-index:45; display:grid; grid-template-columns:repeat(4, 1fr); height:64px; background:#050b16; border-top:1px solid rgba(51,225,255,.3); }
-	#m_bar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:13px; font-weight:900; }
-	#m_bar i { font-size:22px; color:var(--cyan); }
-	#m_bar .m_book { background:var(--lime); color:var(--ink); }
-	#m_bar .m_book i { color:var(--ink); }
-	#m_bar .m_talk { background:#fee500; color:#191919; }
-	#m_bar .m_talk i { color:#191919; }
 }

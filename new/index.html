@@ -12,8 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/xpressengine/xeicon@latest/xeicon.min.css">
-<link rel="stylesheet" href="theme/choice/css/choice-w.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="theme/choice/css/choice-w-pc.css">
+<script>
+// PC 화면. 화면 폭이 768px 이하면 휴대폰 화면(mobile.html)으로 옮긴다.
+if (window.matchMedia('(max-width: 768px)').matches) location.replace('mobile.html' + location.hash);
+document.documentElement.classList.add('js');
+</script>
 </head>
 <body>
 
@@ -425,12 +429,6 @@
 	<a class="q_map" href="https://naver.me/xmPiVlBV" target="_blank" rel="noopener"><i class="xi-map-marker" aria-hidden="true"></i>오시는길</a>
 </nav>
 
-<nav id="m_bar" aria-label="휴대폰 빠른 메뉴">
-	<a href="#c_calc"><i class="xi-calculator" aria-hidden="true"></i>셀프견적</a>
-	<a class="m_book" href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_02"><i class="xi-calendar-check" aria-hidden="true"></i>예약신청</a>
-	<a class="m_talk" href="https://pf.kakao.com/_DYBbxj/chat" target="_blank" rel="noopener"><i class="xi-kakaotalk" aria-hidden="true"></i>카톡상담</a>
-	<a href="tel:010-5888-3421"><i class="xi-call" aria-hidden="true"></i>전화하기</a>
-</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="theme/choice/js/choice-w.js"></script>
