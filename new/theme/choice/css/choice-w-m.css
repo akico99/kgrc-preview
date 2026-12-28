@@ -92,22 +92,23 @@ em { font-style:inherit; }
 	html { scroll-behavior:auto; }
 }
 
-/* 올인원: 흰 바탕, 위쪽 남색 칸에 합계, 아래쪽에 품목별 요금 */
+/* 올인원: 흰 바탕에 라임색 입장권 한 장. 위쪽에 합계, 점선 아래에 품목별 요금 */
 #c_allin { padding:72px 16px; background:#fff; color:var(--ink); text-align:center; }
 #c_allin .h_big { margin-bottom:44px; text-shadow:none; }
 .allin_mark { padding:0 .12em; background:linear-gradient(transparent 56%, var(--lime) 56%, var(--lime) 92%, transparent 92%); text-shadow:none !important; }
-.allin_card { display:grid; grid-template-columns:1fr; margin:0 auto; overflow:hidden; border-radius:22px; background:#fff; box-shadow:0 0 0 3px var(--lime), 0 24px 50px rgba(6,17,31,.16); }
-.allin_price { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:26px 16px 22px; background:var(--navy); color:#fff; }
-.allin_label { color:rgba(255,255,255,.8); font-size:17px; font-weight:700; }
-.allin_won { margin-top:8px; color:var(--lime); font-size:24px; font-weight:900; }
-.allin_won b { margin-right:4px; font-size:52px; font-style:italic; line-height:1; letter-spacing:-.02em; text-shadow:0 0 24px rgba(198,241,53,.4); }
-.allin_sub { margin-top:14px; padding:5px 16px; border:1px solid rgba(255,255,255,.35); border-radius:30px; font-size:15px; font-weight:700; }
-.allin_items { display:flex; flex-direction:column; justify-content:center; padding:4px 20px; text-align:left; }
-.allin_items li { display:flex; align-items:baseline; gap:10px; padding:14px 0; border-bottom:1px dashed #d5dbe4; }
-.allin_items li:last-child { border-bottom:0; }
-.allin_items span { font-size:17px; font-weight:900; }
-.allin_items em { color:#6b7482; font-size:12px; }
-.allin_items b { margin-left:auto; font-size:17px; font-weight:900; white-space:nowrap; }
+.allin_ticket { border-radius:20px; background:var(--lime); box-shadow:0 20px 40px rgba(6,17,31,.18); }
+.ticket_main { position:relative; padding:28px 18px 22px; border-bottom:3px dashed rgba(6,17,31,.35); }
+/* 점선 양 끝의 반원 홈(섹션 바탕색과 같은 흰색 원) */
+.ticket_main::before, .ticket_main::after { content:""; position:absolute; bottom:-18px; width:34px; height:34px; border-radius:50%; background:#fff; }
+.ticket_main::before { left:-17px; }
+.ticket_main::after { right:-17px; }
+.ticket_kicker { font-size:15px; letter-spacing:.06em; }
+.ticket_won { margin:6px 0 8px; font-size:22px; font-weight:900; }
+.ticket_won b { margin-right:2px; font-size:60px; font-style:italic; line-height:1; letter-spacing:-.03em; }
+.ticket_sub { font-size:13px; font-weight:700; }
+.ticket_items { display:grid; gap:10px; padding:20px 26px 22px; text-align:left; }
+.ticket_items li { display:flex; justify-content:space-between; font-size:15px; font-weight:700; }
+.ticket_items b { font-weight:900; }
 
 /* 무료 픽업 */
 #c_pickup { padding:100px 24px; background:linear-gradient(120deg, #0b1f3a, #142a55 50%, #0b1f3a); text-align:center; }
