@@ -2,7 +2,7 @@
 (function () {
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	// 첫 화면 제목 첫 줄의 두 문구를 한 글자씩 입력하고 지우며 번갈아 보여 준다(예전 초이스 메인과 같은 속도).
+	// 첫 화면 제목 첫 줄의 문구들을 한 글자씩 입력하고 지우며 번갈아 보여 준다(예전 초이스 메인과 같은 속도).
 	var typing = document.getElementById('typing');
 	if (typing && !reduceMotion) {
 		var messages = typing.getAttribute('data-texts').split('|');

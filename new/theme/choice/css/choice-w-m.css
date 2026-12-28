@@ -289,7 +289,8 @@ body { padding-bottom:64px; }
    100vh는 스크롤할 때 주소창이 접히면 커져서 사진이 커지므로 주소창이 보일 때 높이(100svh)를 쓰고, svh를 모르는 옛 브라우저만 100vh를 쓴다. */
 #hero { width:100%; height:max(560px, min(162.5vw, calc(100vh - var(--hd)))); height:max(560px, min(162.5vw, calc(100svh - var(--hd)))); }
 .hero_copy { left:20px; right:20px; bottom:70px; }
-#typing { display:block; min-height:2.3em; white-space:normal; }
+/* 타이핑 문구는 가장 긴 문구(숏스키도 스키에이트도 헤머데크도)가 한 줄에 들어가도록 글자 크기를 문구 영역 폭(화면 폭 - 40px)의 1/14.9로 맞춘다(커서 자리 포함). */
+#typing { display:block; min-height:1.25em; white-space:nowrap; font-size:min(30px, calc((100vw - 40px) / 14.9 * .96)); }
 .hero_title { line-height:1.15; }
 /* 타이핑 줄(#typing)이 블록이라 <br>을 빼고, 가격 줄을 바로 아래에 붙인다. */
 .hero_title em { display:block; width:fit-content; margin-top:4px; }
