@@ -16,7 +16,7 @@
 		}
 	});
 
-	// 장비·의류·안전장비 사진은 화면 가까이 왔을 때 받는다.
+	// 장비·안전장비·강습 사진은 화면 가까이 왔을 때 받는다. 의류 모델컷은 loading="lazy"로 보이는 장과 앞뒤 장만 받는다.
 	function loadPhotos(box) {
 		box.querySelectorAll('img[data-src]').forEach(function (img) {
 			img.src = img.getAttribute('data-src');
@@ -80,14 +80,28 @@
 
 		photoBoxes.forEach(function (box) {
 			var chips = box.parentNode.querySelectorAll('.chips button');
+			var isWear = box.classList.contains('wear-swiper');
+			// 색상 버튼은 그 옷의 첫 사진 번호(data-slide)를 갖고 있어, 지금 사진보다 앞에서 시작하는 마지막 버튼을 켠다.
+			function activeChipIndex(realIndex) {
+				var found = 0;
+				chips.forEach(function (chip, index) {
+					if (Number(chip.getAttribute('data-slide')) <= realIndex) found = index;
+				});
+				return found;
+			}
 			var slider = new Swiper(box, {
 				loop: true,
+				slidesPerView: isWear ? 1.6 : 1,
+				spaceBetween: isWear ? 8 : 0,
+				breakpoints: isWear ? { 600: { slidesPerView: 2, spaceBetween: 10 } } : {},
+				lazyPreloadPrevNext: 2,
 				speed: reduceMotion ? 0 : 600,
 				autoplay: reduceMotion ? false : { delay: 3500, disableOnInteraction: false },
 				navigation: { prevEl: box.querySelector('.prod_prev'), nextEl: box.querySelector('.prod_next') },
 				on: {
 					realIndexChange: function (swiper) {
-						chips.forEach(function (chip, index) { chip.classList.toggle('is-on', index === swiper.realIndex); });
+						var active = activeChipIndex(swiper.realIndex);
+						chips.forEach(function (chip, index) { chip.classList.toggle('is-on', index === active); });
 					}
 				}
 			});
