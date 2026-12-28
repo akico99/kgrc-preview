@@ -58,14 +58,15 @@ button, select, input { font: inherit; color: inherit; }
 .mnav a { display: block; padding: 16px 4px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 700; }
 
 /* 첫 화면 */
-.hero { position: relative; display: grid; align-content: end; min-height: min(calc(100svh - var(--hd)), 900px); padding: 0 max(20px, calc(50% - 600px)) clamp(36px, 6vw, 72px); overflow: hidden; background: var(--glacier) url("../img/hero-slope.jpg") center 22% / cover no-repeat; isolation: isolate; }
+/* CHOICE 글자는 화면 폭과 높이 중 작은 쪽에 맞추고, 위쪽 여백을 그 글자 높이(줄높이 .82)만큼 비워 제목과 겹치지 않게 한다. */
+.hero { --word: min(21.5vw, 30svh); position: relative; display: grid; align-content: end; min-height: min(calc(100svh - var(--hd)), 900px); padding: calc(var(--word) * .82 + clamp(8px, 2vw, 32px) + 24px) max(20px, calc(50% - 600px)) clamp(32px, 5vw, 64px); overflow: hidden; background: var(--glacier) url("../img/hero-slope.jpg") center 22% / cover no-repeat; isolation: isolate; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: -1; background: linear-gradient(to top, rgba(255,255,255,.85), rgba(255,255,255,0)); }
-.hero-word { position: absolute; top: clamp(8px, 2vw, 32px); left: 0; right: 0; z-index: -1; font-family: 'Archivo Black', sans-serif; font-size: 21.5vw; line-height: .82; letter-spacing: -.05em; text-align: center; color: var(--lemon); user-select: none; }
+.hero-word { position: absolute; top: clamp(8px, 2vw, 32px); left: 0; right: 0; z-index: -1; font-family: 'Archivo Black', sans-serif; font-size: var(--word); line-height: .82; letter-spacing: -.05em; text-align: center; color: var(--lemon); user-select: none; }
 .hero-body { max-width: 640px; }
 .hero-season { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: .1em; }
 .hero-season span { font-size: 26px; letter-spacing: 0; }
 .hero-season i { width: 28px; height: 3px; background: var(--navy); }
-.hero-title { font-size: clamp(40px, 6.2vw, 84px); font-weight: 900; line-height: 1.08; letter-spacing: -.055em; }
+.hero-title { font-size: clamp(40px, min(6.2vw, 9svh), 84px); font-weight: 900; line-height: 1.08; letter-spacing: -.055em; }
 .hero-sub { margin-top: 18px; color: var(--navy-2); font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-proof { margin-top: 18px; color: var(--navy-2); font-size: 15px; font-weight: 500; }
@@ -264,9 +265,8 @@ button, select, input { font: inherit; color: inherit; }
 	.hd-logo img { width: 130px; }
 	.hd-cta { display: none; }
 	.hd-menu { margin-left: auto; }
-	.hero { min-height: calc(100svh - var(--hd) - 60px); padding-bottom: 28px; background-position: 30% 20%; }
+	.hero { --word: 23vw; min-height: calc(100svh - var(--hd) - 60px); padding-top: calc(19vw + 150px); padding-bottom: 28px; background-position: 30% 20%; }
 	.hero::after { height: 70%; }
-	.hero-word { font-size: 23vw; }
 	.hero-title { font-size: clamp(38px, 11vw, 48px); }
 	.hero-sub { font-size: 15px; }
 	.hero-cta .btn { flex: 1 1 auto; min-height: 52px; padding: 0 18px; font-size: 16px; }
@@ -274,6 +274,14 @@ button, select, input { font: inherit; color: inherit; }
 	.hero-sticker { top: calc(23vw + 28px); right: 16px; bottom: auto; width: 116px; }
 	.hero-sticker strong { font-size: 24px; }
 	.hero-sticker span:last-child { font-size: 10px; }
+	/* 세로가 낮은 휴대폰: CHOICE와 스티커를 줄여 버튼이 하단 메뉴 위에 오게 한다. */
+	@media (max-height: 700px) {
+		.hero { --word: 19vw; padding-top: calc(16vw + 112px); }
+		.hero-sticker { top: calc(19vw + 20px); width: 96px; }
+		.hero-sticker strong { font-size: 20px; }
+		.hero-sticker span:last-child { display: none; }
+		.hero-proof { display: none; }
+	}
 	.ticker span { padding-block: 12px; font-size: 15px; }
 	.bento { gap: 10px; }
 	.cell { padding: 20px; }
