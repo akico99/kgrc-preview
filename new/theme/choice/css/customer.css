@@ -145,11 +145,12 @@ f@charset "utf-8";
     width:min(1000px, calc(100% - 240px));
 }
 
-#section01 .txt-box p { display:flex; align-items:center; gap:16px; margin:0 0 24px; font-size:clamp(24px, 2.1vw, 30px); font-weight:500; letter-spacing:.02em; }
-#section01 .txt-box p::before { content:""; width:48px; flex:0 0 48px; height:2px; background:#2ad2f6; }
+/* 초이스 26/27 화보의 라임색 붓 자국과 기울인 CHOICE 글자를 따른 태그 */
+#section01 .hero-tag { display:inline-block; margin:0 0 22px 6px; padding:8px 22px 9px; background:#c6f135; color:#111; font-size:clamp(20px, 1.8vw, 26px); font-weight:900; letter-spacing:-.02em; transform:skewX(-14deg); box-shadow:6px 6px 0 rgba(0,0,0,.35); }
+#section01 .hero-tag span { display:block; transform:skewX(14deg); }
 #section01 .main-copy { font-size:clamp(42.5px, 4.25vw, 62.9px); font-weight:800; line-height:1.24; letter-spacing:-.035em; word-break:keep-all; text-shadow:0 2px 24px rgba(0,0,0,.2); }
-#section01 #typing { display:block; min-height:2.48em; margin-top:8px; color:#2ad2f6; white-space:pre;  }
-#section01 #typing::after { content:""; display:inline-block; width:3px; height:.86em; margin-left:6px; vertical-align:-.06em; background:currentColor; animation:hero-caret 1s steps(1) infinite; }
+#section01 #typing { display:block; min-height:2.48em; margin-top:8px; color:#c6f135; white-space:pre; font-style:italic; }
+#section01 #typing::after { content:""; display:inline-block; width:.42em; height:.12em; margin-left:6px; vertical-align:-.02em; background:currentColor; transform:skewX(-14deg); animation:hero-caret 1s steps(1) infinite; }
 
 @keyframes hero-caret {
     50% { opacity:0; }
@@ -160,52 +161,22 @@ f@charset "utf-8";
 }
 
 #section01 .hero-swiper .swiper-pagination {
-    display:flex;
-    align-items:center;
-    gap:6px;
     width:auto;
     left:max(56px, calc(50% - 600px));
     right:auto;
     bottom:136px;
     z-index:4;
+    color:rgba(255,255,255,.6);
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:15px;
+    font-style:italic;
+    font-weight:700;
+    letter-spacing:.12em;
     text-align:left;
 }
 
-#section01 .hero-swiper .swiper-pagination-bullet {
-    position:relative;
-    display:block;
-    flex:0 0 36px;
-    width:36px;
-    height:18px;
-    margin:0;
-    padding:0;
-    border-radius:2px;
-    background:transparent;
-    opacity:1;
-    cursor:pointer;
-}
-
-#section01 .hero-swiper .swiper-pagination-bullet::before {
-    content:"";
-    position:absolute;
-    top:50%;
-    right:0;
-    left:0;
-    height:3px;
-    border-radius:2px;
-    background:rgba(255,255,255,.4);
-    transform:translateY(-50%);
-}
-
-#section01 .hero-swiper .swiper-pagination-bullet-active::before,
-#section01 .hero-swiper .swiper-pagination-bullet:hover::before {
-    background:#fff;
-}
-
-#section01 .hero-swiper .swiper-pagination-bullet:focus-visible {
-    outline:2px solid #2ad2f6;
-    outline-offset:2px;
-}
+#section01 .hero-swiper .swiper-pagination-current { margin-right:4px; color:#c6f135; font-size:30px; letter-spacing:0; }
+#section01 .hero-swiper .swiper-pagination-total { margin-left:4px; }
 
 /* 메인 상담 통계, 후기, 매장 영상 */
 .sky-home-panel { background-color:#0c1a25; color:#fff; }
@@ -686,8 +657,6 @@ height:45px;
 #c_wear .c_cta { background:#3280b6; }
 #c_wear .c_cta span { font-size:26px; }
 #c_safe .c_title { color:#0ebce0; font-size:78px; }
-#c_safe .c_prices4 .c_pill { min-width:0; width:120px; padding:6px 0; font-size:17px; }
-#c_safe .c_prices4 strong { font-size:30px; letter-spacing:-1.2px; }
 .c_notes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px 18px; margin:0 34px; padding:16px 0 24px; border-top:1px dotted #9aa3ab; color:#444; font-size:15px; text-align:left; }
 .c_notes li::before { content:"·"; margin-right:6px; font-weight:900; }
 .c_tip { display:flex; align-items:center; gap:20px; padding:24px 28px; background:#d8247e; color:#fff; font-size:14.5px; line-height:1.65; text-align:left; }

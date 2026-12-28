@@ -53,8 +53,12 @@ $(function () {
             fadeEffect: { crossFade: true },
             speed: reduceMotion ? 0 : 1500,
             autoplay: reduceMotion ? false : { delay: 2500, disableOnInteraction: false },
-            pagination: { el: '#section01 .swiper-pagination', clickable: true },
-            a11y: { paginationBulletMessage: '{{index}}번 배너 보기' }
+            pagination: {
+                el: '#section01 .swiper-pagination',
+                type: 'fraction',
+                formatFractionCurrent: function (number) { return String(number).padStart(2, '0'); },
+                formatFractionTotal: function (number) { return String(number).padStart(2, '0'); }
+            }
         });
 
         $('.myEquipSwiper').each(function () {
