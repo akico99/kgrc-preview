@@ -1,4 +1,5 @@
 // 초이스 개선판 15차 화면 동작: 메뉴, 사진 넘기기, 처음 보일 때 올라오는 효과, 셀프견적
+// 그누보드 게시판 페이지에서도 머리글 메뉴 때문에 함께 불러오므로, 메인에만 있는 요소(첫 화면 사진, 셀프견적)는 있을 때만 동작한다.
 (function () {
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -29,17 +30,19 @@
 
 	// 휴대폰 메뉴 열고 닫기
 	var menuButton = document.querySelector('.hd_menu');
-	var menu = document.getElementById('gnb');
-	menuButton.addEventListener('click', function () {
-		var open = menu.classList.toggle('is-open');
-		menuButton.setAttribute('aria-expanded', String(open));
-	});
-	menu.addEventListener('click', function (event) {
-		if (event.target.closest('a')) {
-			menu.classList.remove('is-open');
-			menuButton.setAttribute('aria-expanded', 'false');
-		}
-	});
+	var menu = document.getElementById('cw_gnb');
+	if (menuButton && menu) {
+		menuButton.addEventListener('click', function () {
+			var open = menu.classList.toggle('is-open');
+			menuButton.setAttribute('aria-expanded', String(open));
+		});
+		menu.addEventListener('click', function (event) {
+			if (event.target.closest('a')) {
+				menu.classList.remove('is-open');
+				menuButton.setAttribute('aria-expanded', 'false');
+			}
+		});
+	}
 
 	// 장비·안전장비·강습 사진은 화면 가까이 왔을 때 받는다. 의류 사진은 loading="lazy"로 받는다.
 	function loadPhotos(box) {
@@ -87,7 +90,7 @@
 	revealPassedItems();
 
 	// 사진 넘기기
-	if (window.Swiper) {
+	if (window.Swiper && document.querySelector('.hero-swiper')) {
 		new Swiper('.hero-swiper', {
 			loop: true,
 			effect: 'fade',
@@ -118,6 +121,7 @@
 	var OTHER_SHOP_WEAR = { wear1: 30000, wear2: 40000 };
 
 	var form = document.getElementById('calc_form');
+	if (!form) return;
 	form.querySelectorAll('select[data-unit]').forEach(function (select) {
 		var unit = select.getAttribute('data-unit');
 		for (var count = 0; count <= 10; count++) {

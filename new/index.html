@@ -19,12 +19,12 @@ if (window.matchMedia('(max-width: 768px)').matches) location.replace('mobile.ht
 document.documentElement.classList.add('js');
 </script>
 </head>
-<body>
+<body class="cw_main">
 
-<header id="hd">
+<header id="cw_hd" class="cw_ui">
 	<div class="hd_inner">
 		<a class="hd_logo" href="index.html"><img src="theme/choice/img/main/t_logo.png" width="200" height="40" alt="무주 초이스스키"></a>
-		<nav id="gnb" aria-label="주 메뉴">
+		<nav id="cw_gnb" aria-label="주 메뉴">
 			<a href="#c_wear">의류렌탈</a>
 			<a href="#c_equip">장비렌탈</a>
 			<a href="#c_lesson">강습안내</a>
@@ -36,11 +36,11 @@ document.documentElement.classList.add('js');
 			<a href="https://www.kgrc.co.kr/bbs/board.php?bo_table=04_02">예약확인</a>
 		</nav>
 		<a class="hd_tel" href="tel:010-5888-3421"><i class="xi-call" aria-hidden="true"></i>010.5888.3421</a>
-		<button type="button" class="hd_menu" aria-controls="gnb" aria-expanded="false"><i class="xi-bars" aria-hidden="true"></i><span class="sound_only">메뉴 열기</span></button>
+		<button type="button" class="hd_menu" aria-controls="cw_gnb" aria-expanded="false"><i class="xi-bars" aria-hidden="true"></i><span class="sound_only">메뉴 열기</span></button>
 	</div>
 </header>
 
-<main id="wrapper">
+<main id="cw_wrapper">
 
 <section id="hero" aria-label="메인">
 	<div class="swiper hero-swiper">
@@ -411,7 +411,7 @@ document.documentElement.classList.add('js');
 
 </main>
 
-<footer id="ft">
+<footer id="cw_ft" class="cw_ui">
 	<div class="inner">
 		<img src="theme/choice/img/main/t_logo.png" width="160" height="32" alt="무주 초이스스키" loading="lazy">
 		<p>무주스키샵 초이스렌탈 · 대표 임철민 · 전북 무주군 설천면 구천동로 1058, 1층</p>
@@ -419,7 +419,7 @@ document.documentElement.classList.add('js');
 	</div>
 </footer>
 
-<nav id="side_quick" aria-label="빠른 메뉴">
+<nav id="cw_quick" class="cw_ui" aria-label="빠른 메뉴">
 	<a class="q_calc" href="#c_calc"><i class="xi-calculator" aria-hidden="true"></i>셀프견적</a>
 	<a class="q_book" href="https://www.kgrc.co.kr/bbs/write.php?bo_table=04_02"><i class="xi-calendar-check" aria-hidden="true"></i>예약신청</a>
 	<a class="q_talk" href="https://pf.kakao.com/_DYBbxj/chat" target="_blank" rel="noopener"><i class="xi-kakaotalk" aria-hidden="true"></i>카톡상담</a>
