@@ -323,8 +323,8 @@ body { padding-bottom:64px; }
 .hero_title { line-height:1.15; }
 /* 타이핑 줄(#typing)이 블록이라 <br>을 빼고, 가격 줄을 바로 아래에 붙인다. */
 .hero_title em { display:block; width:fit-content; margin-top:4px; }
-/* 가격 줄은 "장비 세트+신상 의류 세트" / "40,000원!" 두 줄로 나누고, 첫 줄이 한 줄에 들도록 화면 폭에 맞춰 글자 크기를 줄인다. */
-.hero_title em { font-size:min(34px, calc((100vw - 40px) / 11.2)); white-space:nowrap; }
+/* 가격 줄은 "장비+의류 세트" / "40,000원!" 두 줄로 나눈다. 아주 좁은 화면에서도 첫 줄이 한 줄에 들도록 글자 크기 상한을 화면 폭에 맞춘다. */
+.hero_title em { font-size:min(34px, calc((100vw - 40px) / 8.4)); white-space:nowrap; }
 .hero_price { display:block; }
 .hero_checks { gap:4px; margin-top:12px; }
 .hero_checks li { gap:8px; white-space:nowrap; font-size:clamp(13px, 4.1vw, 17px); text-shadow:-1px -1px 0 #06111f, 1px -1px 0 #06111f, -1px 1px 0 #06111f, 1px 1px 0 #06111f; }
