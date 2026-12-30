@@ -134,6 +134,9 @@ body:where(.cw_main) { margin:0; font-weight:700; background:var(--navy); color:
 .ticket_won { margin:6px 0 8px; font-size:22px; font-weight:900; }
 .ticket_won b { margin-right:2px; padding:0 .08em; font-size:60px; font-style:italic; line-height:1; letter-spacing:-.03em; background:linear-gradient(transparent 58%, #ff3d9a 58%, #c2187a 94%, transparent 94%); }
 .ticket_sub { font-size:13px; font-weight:700; }
+/* 풀세트 가격 아래 강조 띠: "준비물 걱정 끝" 리본과 같은 분홍 기울임 띠 */
+.quality_badge { display:inline-block; margin:4px 0 10px; padding:6px 14px; background:linear-gradient(90deg, #ff3d9a, #c2187a); box-shadow:0 0 14px rgba(255,61,154,.4); color:#fff; font-size:min(17px, calc((100vw - 72px) / 15)); font-style:italic; font-weight:900; letter-spacing:-.02em; transform:skewX(-10deg); }
+.quality_badge > span { display:inline-block; transform:skewX(10deg); }
 .ticket_items { display:grid; gap:10px; padding:20px 26px 22px; text-align:left; }
 .ticket_items li { display:flex; align-items:baseline; gap:6px; font-size:16px; font-weight:900; }
 .ticket_items em { margin-right:auto; color:#2c3a10; font-size:12px; font-weight:700; }

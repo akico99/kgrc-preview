@@ -133,6 +133,9 @@ body:where(.cw_main) { margin:0; font-weight:700; background:var(--navy); color:
 .allin_won { margin-top:8px; color:var(--lime); font-size:24px; font-weight:900; }
 .allin_won b { margin-right:4px; font-size:68px; font-style:italic; line-height:1; letter-spacing:-.02em; text-shadow:0 0 24px rgba(198,241,53,.4); }
 .allin_sub { margin-top:14px; padding:5px 16px; border:1px solid rgba(255,255,255,.35); border-radius:30px; font-size:15px; font-weight:700; }
+/* 풀세트 가격 아래 강조 띠: "준비물 걱정 끝" 리본과 같은 분홍 기울임 띠 */
+.quality_badge { margin-top:16px; padding:8px 18px; background:linear-gradient(90deg, #ff3d9a, #c2187a); box-shadow:0 0 18px rgba(255,61,154,.45); color:#fff; font-size:19px; font-style:italic; font-weight:900; letter-spacing:-.02em; transform:skewX(-10deg); }
+.quality_badge > span { display:inline-block; transform:skewX(10deg); }
 .allin_items { display:flex; flex-direction:column; justify-content:center; padding:18px 36px; text-align:left; }
 .allin_items li { display:flex; align-items:baseline; gap:10px; padding:18px 0; border-bottom:1px dashed #d5dbe4; }
 .allin_items li:last-child { border-bottom:0; }
